@@ -10,6 +10,8 @@ scroll-snapping columns of numbered "containers", in three responsive layouts.
 - **No UI framework, no Tailwind.** Plain CSS: global `src/styles/tokens.css` + `global.css`,
   scoped `<style>` in each component. Interactivity is small TS modules in `src/scripts/`.
 - **Content collections** with Zod schemas (`src/content.config.ts`): bad content fails the build.
+- **`@astrojs/sitemap`** writes `sitemap-index.xml` at build (needs `site` in `astro.config.mjs`);
+  `public/robots.txt` points to it.
 - **`<ClientRouter />`** (view transitions) with `transition:persist` on the shell.
 - Hosting: **AWS Amplify** (`amplify.yml`: Node 22, `npm ci`, `npm run build`, serves `dist/`), live at https://www.raydentec.com.
 
