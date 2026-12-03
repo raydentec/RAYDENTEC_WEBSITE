@@ -10,15 +10,15 @@
       ],
       "tags": [
       ],
-      "title": "Action Game 1 (TBA)",
+      "title": "Action Game 1",
       "postedDate": "2026-12-03",
-      "description": "[One or two lines pitching the game and its world. One or two lines pitching the game and its world. One or two lines pitching the game and its world.]",
+      "description": "",
       "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "COMING SOON",
-      "showIcon": true,
-      "caption": "Platforms",
+      "buttonLabel": "To be announced",
+      "showIcon": false,
+      "caption": "Developed for",
       "image": "assets/games/raydentec-action-game-1.jpg"
     },
     {
@@ -28,15 +28,15 @@
       ],
       "tags": [
       ],
-      "title": "Action Game 2 (TBA)",
+      "title": "Action Game 2",
       "postedDate": "2026-12-02",
-      "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows, Steam, Epic Games, iOS, Android",
+      "description": "",
+      "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "COMING SOON",
-      "showIcon": true,
-      "caption": "Platforms",
+      "buttonLabel": "To be announced",
+      "showIcon": false,
+      "caption": "Developed for",
       "image": "assets/games/raydentec-action-game-2.jpg"
     },{
       "active": true,
@@ -45,15 +45,15 @@
       ],
       "tags": [
       ],
-      "title": "Action Game 3 (TBA)",
+      "title": "Action Game 3",
       "postedDate": "2026-12-01",
-      "description": "[One or two lines pitching the game and its world.]",
+      "description": "",
       "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "COMING SOON",
-      "showIcon": true,
-      "caption": "Platforms",
+      "buttonLabel": "To be announced",
+      "showIcon": false,
+      "caption": "Developed for",
       "image": "assets/games/raydentec-action-game-3.jpg"
     },
     {
@@ -104,15 +104,15 @@
       "tags": [
         "Real-time"
       ],
-      "title": "Strategy Game 1 (TBA)",
+      "title": "Strategy Game 1",
       "postedDate": "2026-12-03",
-      "description": "[One or two lines pitching the game and its world.]",
+      "description": "",
       "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "showIcon": true,
-      "caption": "Available for",
+      "buttonLabel": "To be announced",
+      "showIcon": false,
+      "caption": "Developed for",
       "image": "assets/games/raydentec-strategy-game-1.jpg"
     },
     {
@@ -123,15 +123,15 @@
       "tags": [
         "Turn-based"
       ],
-      "title": "Strategy Game 2 (TBA)",
+      "title": "Strategy Game 2",
       "postedDate": "2026-12-02",
-      "description": "[One or two lines pitching the game and its world.]",
+      "description": "",
       "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "showIcon": true,
-      "caption": "Available for",
+      "buttonLabel": "To be announced",
+      "showIcon": false,
+      "caption": "Developed for",
       "image": "assets/games/raydentec-strategy-game-2.jpg"
     },
     {
@@ -141,15 +141,15 @@
       ],
       "tags": [
       ],
-      "title": "Strategy Game 3 (TBA)",
+      "title": "Strategy Game 3",
       "postedDate": "2026-12-01",
-      "description": "[One or two lines pitching the game and its world.]",
+      "description": "",
       "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "showIcon": true,
-      "caption": "Available for",
+      "buttonLabel": "To be announced",
+      "showIcon": false,
+      "caption": "Developed for",
       "image": "assets/games/raydentec-strategy-game-3.jpg"
     },
     {
@@ -160,14 +160,14 @@
       "tags": [
         "Immersive Sim"
       ],
-      "title": "Role-playing Game 1 (TBA)",
-      "postedDate": "2025-12-03",
-      "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
+      "title": "Role-playing Game 1",
+      "postedDate": "2026-12-01",
+      "description": "",
+      "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "showIcon": true,
+      "buttonLabel": "To be announced",
+      "showIcon": false,
       "caption": "Available for",
       "image": "assets/games/raydentec-rpg-game-1.jpg"
     },
@@ -178,14 +178,14 @@
       ],
       "tags": [
       ],
-      "title": "Adventure Game 1 (TBA)",
-      "postedDate": "2026-08-21",
-      "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
+      "title": "Adventure Game 1",
+      "postedDate": "2026-12-01",
+      "description": "",
+      "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "showIcon": true,
+      "buttonLabel": "To be announced",
+      "showIcon": false,
       "caption": "Available for",
       "image": "assets/games/raydentec-adventure-game-1.jpg"
     },

@@ -141,12 +141,17 @@ const { title, description, platform, href, buttonLabel, showIcon = true, captio
     color: rgba(255, 255, 255, 0.5);
     white-space: nowrap;
   }
-  /* At least 210px (VIEW GAME's width, label and ↗ at the ends); a longer label widens it,
-     keeping VIEW GAME's 16px gap before the ↗. */
+  /* At least 210px; a longer label widens it, keeping a 16px gap before the ↗. Label and ↗
+     are centred together (just the label, with even padding, when there's no ↗). */
   .card :global(.card__btn) {
     flex-shrink: 0;
     min-width: 210px;
     gap: 16px;
+    justify-content: center;
+  }
+  .card :global(.card__btn:not(:has(svg))) {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   @media (max-width: 1279px) {
@@ -178,6 +183,10 @@ const { title, description, platform, href, buttonLabel, showIcon = true, captio
       --btn-h: 52px;
       --btn-font: 20px;
       padding: 0 18px 0 26px;
+    }
+    .card :global(.card__btn:not(:has(svg))) {
+      padding-left: 18px;
+      padding-right: 18px;
     }
   }
 
@@ -248,6 +257,11 @@ const { title, description, platform, href, buttonLabel, showIcon = true, captio
       padding: 10px 18px 10px 24px;
       white-space: normal;
       line-height: 1.1;
+    }
+    /* Mobile keeps its usual padding (and left-aligned label) with or without the ↗. */
+    .card :global(.card__btn:not(:has(svg))) {
+      padding-left: 24px;
+      padding-right: 18px;
     }
     .card :global(.card__btn > span) {
       display: -webkit-box;
