@@ -70,7 +70,11 @@ function show(root: ParentNode, selected: Set<string>) {
  * `root` is the (incoming) document — the filter panel sits outside the column.
  */
 function restore(root: ParentNode) {
-  const selected = load();
+  // Drop remembered categories that have no button any more (e.g. no active projects left).
+  const buttons = new Set(
+    Array.from(root.querySelectorAll<HTMLElement>('[data-filter-btn]')).map((b) => b.dataset.filterBtn ?? ''),
+  );
+  const selected = new Set([...load()].filter((c) => buttons.has(c)));
   if (!selected.size || !root.querySelector('[data-filter]')) return;
   const shown = show(root, selected);
   root.querySelectorAll('[data-cf]').forEach((cf) => cf.classList.toggle('is-active', cf === shown[0]));

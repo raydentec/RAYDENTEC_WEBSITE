@@ -14,8 +14,9 @@ content, and git keeps every version, so nothing is ever lost.
 |---|---|---|
 | Name, tagline, bio, buttons, socials, footer, nav labels | `src/content/site.json` | All fields required |
 | Start: hero slides, lower third, explore row, About me | `src/content/start.json` | Image paths must start with `assets/` |
-| Games | `src/content/games.json` | `releaseDate` as `YYYY-MM-DD`; rows are made from `categories` (a game in several categories appears in each row) |
+| Games | `src/content/games.json` | `postedDate` (`YYYY-MM-DD`) sets the place in a row; rows are made from `categories` (a game in several categories appears in each row) |
 | Projects | `src/content/projects.json` | `category` must be one of the project categories |
+| Game categories (add, rename, reorder) | `src/lib/game-categories.ts` | That list is also the allowed values for `categories` above, and sets the row order |
 | Project categories (add, rename, reorder) | `src/lib/project-categories.ts` | That list is also the allowed values for `category` above |
 | Community links and link grid | `src/content/community.json` | Also feeds the `/links` page |
 | Legal documents | `src/content/legal/*.md` | A new `.md` file becomes `/legal/<file name>` |
@@ -24,8 +25,8 @@ content, and git keeps every version, so nothing is ever lost.
 
 - A link set to `null` or to a bracketed placeholder such as `"[URL]"` shows as a **disabled**
   button, so you can add an item before its link exists. External links open in a new tab.
-- Items listed by date (games in a row, projects in a group) are sorted **newest first**
-  automatically; their order in the file doesn't matter.
+- Games in a row and projects in a group are listed by `postedDate`, **newest first**. Items
+  with the same date are listed by title, A–Z. Their position in the file doesn't matter.
 - The container numbers on a page follow the items' positions.
 - The full content conventions are in `AGENTS.md` ("Content conventions").
 
@@ -84,9 +85,11 @@ Add an object to `items`:
 
 ```json
 {
-  "categories": ["Adventure"],
+  "active": true,
+  "categories": ["Action"],
+  "tags": ["Singleplayer", "Sci-fi"],
   "title": "My New Game",
-  "releaseDate": "2026-12-01",
+  "postedDate": "2026-12-01",
   "description": "One or two lines pitching the game and its world.",
   "platform": "Windows",
   "status": "In development",
@@ -97,19 +100,24 @@ Add an object to `items`:
 }
 ```
 
-- A new category name in `categories` creates a new row on the Games page. Rows are sorted
-  alphabetically.
+- `categories` must use names from `src/lib/game-categories.ts` (currently Action,
+  Strategy, RPG, Adventure). That file also sets the order of the rows on the
+  Games page; to add, rename or reorder a category, edit it there.
+- `tags` are optional free-text labels shown on the game's picture. They are informative only:
+  they don't create rows and can be anything.
 - Use `"href": null` until the store page exists; the button shows disabled.
 
 ### Add a project (`src/content/projects.json`)
 
 ```json
 {
+  "active": true,
   "category": "Tools",
   "title": "My New Tool",
-  "releaseDate": "2026-12-01",
+  "postedDate": "2026-12-01",
   "description": "What it is, what it does and why it was built.",
-  "stack": "Unreal Engine / C++",
+  "caption": "Tech used:",
+  "note": "Unreal Engine / C++",
   "href": "https://github.com/raydentec/my-new-tool",
   "buttonLabel": "VIEW PROJECT",
   "image": "assets/projects/my-new-tool.jpg"
@@ -117,7 +125,17 @@ Add an object to `items`:
 ```
 
 `category` must be one of the names in `src/lib/project-categories.ts` (currently Apps,
-Experiments, Plugins, Products, Tools).
+Experiments, Media, Plugins, Products, Tools).
+
+Beside the button, `caption` is the small grey top line (e.g. "Tech used:", "Made with:")
+and `note` the white line under it. `caption` is optional; leave it out to show only the note.
+
+### Hide a game or project without deleting it
+
+Set `"active": false` on the entry in `games.json` or `projects.json`. It stays in the file
+but doesn't show on the site; set it back to `true` to bring it back. A category whose entries
+are all inactive disappears too (its Games row, or its Projects group and filter button).
+`active` is optional and defaults to `true`.
 
 ### Add or reorder a project category (`src/lib/project-categories.ts`)
 
@@ -125,10 +143,11 @@ Experiments, Plugins, Products, Tools).
 export const projectCategoryOrder = {
   Apps: 1,
   Experiments: 2,
-  Plugins: 3,
-  Products: 4,
-  Tools: 5,
-  Shaders: 6, // new: its group and filter button appear after Tools
+  Media: 3,
+  Plugins: 4,
+  Products: 5,
+  Tools: 6,
+  Shaders: 7, // new: its group and filter button appear after Tools
 } as const;
 ```
 

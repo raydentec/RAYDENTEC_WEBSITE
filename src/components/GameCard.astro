@@ -2,7 +2,8 @@
 /**
  * Games container body: key art on top, then title / description, and under
  * them the VIEW GAME button with a two-line caption ("Available for" / platform) to its
- * right. The categories the game is in sit as grey tags in the art's lower-left corner. The art is full width at 16:9;
+ * right. The game's `tags` (free text, informative only; not its categories, which pick its rows
+ * in pages/games.astro) sit as grey tags in the art's lower-left corner. The art is full width at 16:9;
  * the card's height follows.
  */
 import LinkButton from './LinkButton.astro';
@@ -16,18 +17,22 @@ interface Props {
   buttonLabel: string;
   caption?: string;
   image: string;
-  categories: string[];
+  tags?: string[];
 }
 
-const { title, description, platform, href, buttonLabel, caption, image, categories } = Astro.props;
+const { title, description, platform, href, buttonLabel, caption, image, tags = [] } = Astro.props;
 ---
 
 <div class="card">
   <div class="card__art">
     <img class="card__media" src={asset(image)} alt="" width="1280" height="720" loading="lazy" decoding="async" />
-    <p class="card__categories">
-      {categories.map((c) => <span class="card__category">{c}</span>)}
-    </p>
+    {
+      tags.length > 0 && (
+        <p class="card__tags">
+          {tags.map((t) => <span class="card__tag">{t}</span>)}
+        </p>
+      )
+    }
   </div>
   <div class="card__text">
     <h3 class="card__title">{title}</h3>
@@ -50,7 +55,7 @@ const { title, description, platform, href, buttonLabel, caption, image, categor
     height: 100%;
     padding: 28px;
   }
-  /* 16:9 art, full card width; category tags overlaid in its lower-left corner. */
+  /* 16:9 art, full card width; tags overlaid in its lower-left corner. */
   .card__art {
     position: relative;
   }
@@ -100,8 +105,8 @@ const { title, description, platform, href, buttonLabel, caption, image, categor
   .card__platform {
     color: var(--c-white);
   }
-  /* Bottom line: the categories the game is in, under a faint rule. */
-  .card__categories {
+  /* The game's tags, along the art's bottom edge. */
+  .card__tags {
     position: absolute;
     left: 12px;
     right: 12px;
@@ -116,7 +121,7 @@ const { title, description, platform, href, buttonLabel, caption, image, categor
     color: var(--c-white);
   }
   /* 20% black over the art, 50% white text. */
-  .card__category {
+  .card__tag {
     padding: 4px 10px;
     background: rgba(0, 0, 0, 0.2);
     color: rgba(255, 255, 255, 0.5);
@@ -139,7 +144,7 @@ const { title, description, platform, href, buttonLabel, caption, image, categor
       font-size: 20px;
     }
     .card__caption,
-    .card__categories {
+    .card__tags {
       font-size: 13px;
     }
     .card :global(.card__btn) {
@@ -168,14 +173,14 @@ const { title, description, platform, href, buttonLabel, caption, image, categor
       letter-spacing: -0.045em;
     }
     /* Narrower art: tags a little tighter so a couple fit on one line. */
-    .card__categories {
+    .card__tags {
       left: 8px;
       right: 8px;
       bottom: 8px;
       gap: 6px;
       font-size: 12px;
     }
-    .card__category {
+    .card__tag {
       padding: 3px 8px;
     }
     /* Stacked: full-width button, caption under it. */

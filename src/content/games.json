@@ -1,14 +1,69 @@
 {
   "page": "games",
   "containerVariant": "game",
-  "_note": "Placeholder entries. Replace bracketed values with real games; add/remove items freely. A game shows in one sideways row per entry in \"categories\" (rows in order of first appearance) and lists them at the bottom of its container. \"releaseDate\" (YYYY-MM-DD) orders the games in each row, newest first; rows are ordered alphabetically by category.",
+  "_note": "Placeholder entries. Replace bracketed values with real games; add/remove items freely. A game shows in one sideways row per entry in \"categories\". \"tags\" are free-text labels shown on the game's art, informative only (optional). In each row, games are listed by \"postedDate\" (YYYY-MM-DD), newest first; equal dates by title, A–Z; categories must be one of src/lib/game-categories.ts, which also sets the row order. \"active\": false hides an entry without deleting it; a category with no active entries is hidden too.",
   "items": [
     {
+      "active": true,
       "categories": [
-        "[CATEGORY 1]"
+        "Action"
+      ],
+      "tags": [
+      ],
+      "title": "Action Game 1 (TBA)",
+      "postedDate": "2026-12-03",
+      "description": "[One or two lines pitching the game and its world.]",
+      "platform": "Windows, Steam",
+      "status": "[STATUS]",
+      "href": "[URL]",
+      "buttonLabel": "COMING SOON",
+      "caption": "Platforms",
+      "image": "assets/games/raydentec-action-game-1.jpg"
+    },
+    {
+      "active": true,
+      "categories": [
+        "Action"
+      ],
+      "tags": [
+      ],
+      "title": "Action Game 2 (TBA)",
+      "postedDate": "2026-12-02",
+      "description": "[One or two lines pitching the game and its world.]",
+      "platform": "Windows, Steam",
+      "status": "[STATUS]",
+      "href": "[URL]",
+      "buttonLabel": "COMING SOON",
+      "caption": "Platforms",
+      "image": "assets/games/raydentec-action-game-2.jpg"
+    },{
+      "active": true,
+      "categories": [
+        "Action"
+      ],
+      "tags": [
+      ],
+      "title": "Action Game 3 (TBA)",
+      "postedDate": "2026-12-01",
+      "description": "[One or two lines pitching the game and its world.]",
+      "platform": "Windows, Steam",
+      "status": "[STATUS]",
+      "href": "[URL]",
+      "buttonLabel": "COMING SOON",
+      "caption": "Platforms",
+      "image": "assets/games/raydentec-action-game-3.jpg"
+    },
+    {
+      "active": false,
+      "categories": [
+        "Action"
+      ],
+      "tags": [
+        "[TAG 1]",
+        "[TAG 2]"
       ],
       "title": "[GAME TITLE 1]",
-      "releaseDate": "2025-03-14",
+      "postedDate": "2025-03-14",
       "description": "[One or two lines pitching the game and its world.]",
       "platform": "Windows",
       "status": "[STATUS]",
@@ -18,26 +73,16 @@
       "image": "assets/placeholder-render.jpg"
     },
     {
+      "active": false,
       "categories": [
-        "[CATEGORY 1]",
-        "[CATEGORY 2]"
+        "Action"
       ],
-      "title": "[GAME TITLE 2]",
-      "releaseDate": "2026-06-02",
-      "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
-      "status": "[STATUS]",
-      "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "caption": "Available for",
-      "image": "assets/placeholder-render.jpg"
-    },
-    {
-      "categories": [
-        "[CATEGORY 1]"
+      "tags": [
+        "[TAG 1]",
+        "[TAG 2]"
       ],
       "title": "[GAME TITLE 3]",
-      "releaseDate": "2024-11-20",
+      "postedDate": "2024-11-20",
       "description": "[One or two lines pitching the game and its world.]",
       "platform": "Windows",
       "status": "[STATUS]",
@@ -47,96 +92,105 @@
       "image": "assets/placeholder-render.jpg"
     },
     {
+      "active": true,
       "categories": [
-        "[CATEGORY 1]"
+        "Strategy"
       ],
-      "title": "[GAME TITLE 4]",
-      "releaseDate": "2025-09-08",
-      "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
-      "status": "[STATUS]",
-      "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "caption": "Available for",
-      "image": "assets/placeholder-render.jpg"
-    },
-    {
-      "categories": [
-        "[CATEGORY 2]"
+      "tags": [
+        "Real-time"
       ],
-      "title": "[GAME TITLE 5]",
-      "releaseDate": "2023-05-30",
+      "title": "Strategy Game 1 (TBA)",
+      "postedDate": "2026-12-03",
       "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
+      "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
       "caption": "Available for",
-      "image": "assets/placeholder-render.jpg"
+      "image": "assets/games/raydentec-strategy-game-1.jpg"
     },
     {
+      "active": true,
       "categories": [
-        "[CATEGORY 2]"
+        "Strategy"
       ],
-      "title": "[GAME TITLE 6]",
-      "releaseDate": "2026-01-15",
-      "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
-      "status": "[STATUS]",
-      "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "caption": "Available for",
-      "image": "assets/placeholder-render.jpg"
-    },
-    {
-      "categories": [
-        "[CATEGORY 2]",
-        "[CATEGORY 3]"
+      "tags": [
+        "Turn-based"
       ],
-      "title": "[GAME TITLE 7]",
-      "releaseDate": "2024-07-04",
+      "title": "Strategy Game 2 (TBA)",
+      "postedDate": "2026-12-02",
       "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
+      "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
       "caption": "Available for",
-      "image": "assets/placeholder-render.jpg"
+      "image": "assets/games/raydentec-strategy-game-2.jpg"
     },
     {
+      "active": true,
       "categories": [
-        "[CATEGORY 3]"
+        "Strategy"
       ],
-      "title": "[GAME TITLE 8]",
-      "releaseDate": "2025-12-01",
+      "tags": [
+        "[TAG 1]",
+        "[TAG 2]"
+      ],
+      "title": "Strategy Game 3 (TBA)",
+      "postedDate": "2026-12-01",
+      "description": "[One or two lines pitching the game and its world.]",
+      "platform": "Windows, Steam",
+      "status": "[STATUS]",
+      "href": "[URL]",
+      "buttonLabel": "VIEW GAME",
+      "caption": "Available for",
+      "image": "assets/games/raydentec-strategy-game-3.jpg"
+    },
+    {
+      "active": true,
+      "categories": [
+        "RPG"
+      ],
+      "tags": [
+        "Immersive Sim"
+      ],
+      "title": "Role-playing Game 1 (TBA)",
+      "postedDate": "2025-12-03",
       "description": "[One or two lines pitching the game and its world.]",
       "platform": "Windows",
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
       "caption": "Available for",
-      "image": "assets/placeholder-render.jpg"
+      "image": "assets/games/raydentec-rpg-game-1.jpg"
     },
     {
+      "active": true,
       "categories": [
-        "[CATEGORY 3]"
+        "Adventure"
+      ],
+      "tags": [
+      ],
+      "title": "Adventure Game 1 (TBA)",
+      "postedDate": "2026-08-21",
+      "description": "[One or two lines pitching the game and its world.]",
+      "platform": "Windows",
+      "status": "[STATUS]",
+      "href": "[URL]",
+      "buttonLabel": "VIEW GAME",
+      "caption": "Available for",
+      "image": "assets/games/raydentec-adventure-game-1.jpg"
+    },
+    {
+      "active": false,
+      "categories": [
+        "Adventure"
+      ],
+      "tags": [
+        "[TAG 1]"
       ],
       "title": "[GAME TITLE 9]",
-      "releaseDate": "2022-10-10",
-      "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows",
-      "status": "[STATUS]",
-      "href": "[URL]",
-      "buttonLabel": "VIEW GAME",
-      "caption": "Available for",
-      "image": "assets/placeholder-render.jpg"
-    },
-    {
-      "categories": [
-        "[CATEGORY 3]"
-      ],
-      "title": "[GAME TITLE 10]",
-      "releaseDate": "2026-08-21",
+      "postedDate": "2022-10-10",
       "description": "[One or two lines pitching the game and its world.]",
       "platform": "Windows",
       "status": "[STATUS]",

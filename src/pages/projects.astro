@@ -7,11 +7,13 @@ import Shell from '../layouts/Shell.astro';
 import { getItems, newestFirst } from '../lib/content';
 import { projectCategories } from '../lib/project-categories';
 
-const items = (await getItems('projects')).map(({ data }) => data);
+// Inactive projects (`active: false`) are left out; a category none of the rest use gets no
+// group and no filter button.
+const items = (await getItems('projects')).map(({ data }) => data).filter((p) => p.active);
 
 // One group per category (by category order, lib/project-categories.ts — as the filter
 // buttons), each headed by its category name, its
-// projects newest first; containers are numbered across groups (scripts/project-filter.ts
+// projects newest `postedDate` first (equal dates by title, A–Z); containers are numbered across groups (scripts/project-filter.ts
 // renumbers when filtering).
 let index = 0;
 const groups = projectCategories
@@ -40,7 +42,7 @@ const groups = projectCategories
       </section>
     ))
   }
-  <FilterPanel slot="overlay" />
+  <FilterPanel slot="overlay" categories={groups.map((g) => g.category)} />
   <FilterButton slot="overlay" />
 </Shell>
 

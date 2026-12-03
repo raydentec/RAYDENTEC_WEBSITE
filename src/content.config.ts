@@ -1,24 +1,28 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { gameCategoryNames } from './lib/game-categories';
 import { projectCategoryNames } from './lib/project-categories';
 
 /**
  * Each handoff JSON file is `{ page, items: [...] }`. The file() loader needs
  * one entry per item with a unique id, so the parser unwraps `items` and adds
- * `order` (array index) — container numbers are `order + 1`.
+ * `position` (array index) — container numbers are `position + 1`.
  */
 const itemsParser = (text: string) =>
-  (JSON.parse(text) as { items: Record<string, unknown>[] }).items.map((item, order) => ({
-    id: String(order + 1).padStart(2, '0'),
-    order,
+  (JSON.parse(text) as { items: Record<string, unknown>[] }).items.map((item, position) => ({
     ...item,
+    id: String(position + 1).padStart(2, '0'),
+    position,
   }));
 
 /** Asset paths are relative to the public folder, e.g. "assets/placeholder-render.jpg". */
 const assetPath = z.string().regex(/^assets\//, 'must start with "assets/"');
-/** Release date as YYYY-MM-DD: Games rows and Projects groups list newest first. */
-const releaseDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date as YYYY-MM-DD');
+/**
+ * Posted date as YYYY-MM-DD: orders Games rows and Projects groups, newest first (equal
+ * dates by title, A–Z; lib/content.ts newestFirst).
+ */
+const postedDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date as YYYY-MM-DD');
 /** Real URL, site route, mailto — or a "[PLACEHOLDER]" that renders as a disabled button. */
 const href = z.string().min(1);
 
@@ -127,14 +131,22 @@ const start = defineCollection({
 const games = defineCollection({
   loader: file('src/content/games.json', { parser: itemsParser }),
   schema: z.object({
-    order: z.number(),
+    position: z.number(),
+    /**
+     * Shown on the site when true. Set false to keep the entry in the content but hide it;
+     * a category with no active entries isn't shown either. Defaults to true.
+     */
+    active: z.boolean().default(true),
     /**
      * One row per category, headed by it (pages/games.astro); a game in several
-     * categories shows in each of their rows. Listed at the bottom of the game card.
+     * categories shows in each of their rows. Must be names from lib/game-categories.ts,
+     * which also sets the row order. Not shown on the card itself.
      */
-    categories: z.array(z.string()).min(1),
+    categories: z.array(z.enum(gameCategoryNames)).min(1),
+    /** Free-text labels shown as grey tags on the game's art. Informative only. */
+    tags: z.array(z.string()).default([]),
     title: z.string(),
-    releaseDate,
+    postedDate,
     description: z.string(),
     platform: z.string(),
     status: z.string(),
@@ -149,14 +161,23 @@ const games = defineCollection({
 const projects = defineCollection({
   loader: file('src/content/projects.json', { parser: itemsParser }),
   schema: z.object({
-    order: z.number(),
+    position: z.number(),
+    /**
+     * Shown on the site when true. Set false to keep the entry in the content but hide it;
+     * a category with no active entries isn't shown either. Defaults to true.
+     */
+    active: z.boolean().default(true),
     /** Group and filter on the Projects page (pages/projects.astro). */
     category: z.enum(projectCategoryNames),
     title: z.string(),
-    releaseDate,
+    postedDate,
     description: z.string(),
-    /** Shown beside the button as "Tech used:" / stack. */
-    stack: z.string(),
+    /**
+     * Two-line caption beside the button: `caption` on top (e.g. "Tech used:"; optional,
+     * left out = just the note), `note` under it (e.g. the tools / engine).
+     */
+    caption: z.string().optional(),
+    note: z.string(),
     href,
     buttonLabel: z.string(),
     image: assetPath,
@@ -167,14 +188,14 @@ const community = defineCollection({
   loader: file('src/content/community.json', { parser: itemsParser }),
   schema: z.union([
     z.object({
-      order: z.number(),
+      position: z.number(),
       type: z.literal('linkGrid'),
       /** Headline above the container (pages/community.astro). */
       title: z.string(),
       links: z.array(z.object({ icon: z.string().optional(), label: z.string(), href })),
     }),
     z.object({
-      order: z.number(),
+      position: z.number(),
       type: z.literal('link').default('link'),
       platform: z.string(),
       icon: z.string(),

@@ -4,12 +4,14 @@ import GameCard from '../components/GameCard.astro';
 import GameRow from '../components/GameRow.astro';
 import Shell from '../layouts/Shell.astro';
 import { getItems, newestFirst } from '../lib/content';
+import { type GameCategory, gameCategoryOrder } from '../lib/game-categories';
 
-const items = (await getItems('games')).map(({ data }) => data);
+// Inactive games (`active: false`) are left out; a category none of the rest use gets no row.
+const items = (await getItems('games')).map(({ data }) => data).filter((g) => g.active);
 
-// One row per category, rows in alphabetical order, games in a row newest first; a game in
-// several categories shows in each of their rows. Each row numbers its games from 1.
-const rows: { category: string; first: number; games: typeof items }[] = [];
+// One row per category, rows in lib/game-categories.ts order, games in a row newest
+// `postedDate` first (equal dates by title, A–Z); a game in several categories shows in each of their rows. Each row numbers its games from 1.
+const rows: { category: GameCategory; first: number; games: typeof items }[] = [];
 for (const game of items) {
   for (const category of game.categories) {
     const row = rows.find((r) => r.category === category);
@@ -17,7 +19,7 @@ for (const game of items) {
     else rows.push({ category, first: 0, games: [game] });
   }
 }
-rows.sort((a, b) => a.category.localeCompare(b.category, 'en', { numeric: true }));
+rows.sort((a, b) => gameCategoryOrder[a.category] - gameCategoryOrder[b.category]);
 rows.forEach((row) => row.games.sort(newestFirst));
 rows.forEach((row, r) => (row.first = r ? rows[r - 1].first + rows[r - 1].games.length : 0));
 ---

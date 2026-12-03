@@ -11,8 +11,15 @@
  * Closed it's hidden (and out of the tab order); open, it fades / slides in. Sideways
  * scrolling anywhere on the panel — trackpad / shift+wheel, or a touch swipe — moves the
  * button row.
+ *
+ * Shows a button only for the categories passed in (those with active projects), in the
+ * order given (pages/projects.astro passes them in lib/project-categories.ts order).
  */
-import { projectCategories } from '../lib/project-categories';
+interface Props {
+  categories: string[];
+}
+
+const { categories } = Astro.props;
 ---
 
 <div class="fpanel" id="project-filter" data-filter-panel>
@@ -22,7 +29,7 @@ import { projectCategories } from '../lib/project-categories';
   </div>
   <div class="pfilter" role="group" aria-labelledby="projects-categories" data-filter>
     {
-      projectCategories.map((label) => (
+      categories.map((label) => (
         <button type="button" class="pfilter__btn" data-filter-btn={label} aria-pressed="false">
           {label}
         </button>

@@ -1,8 +1,8 @@
 ---
 /**
  * Projects container body: image left; right of it the title and description at the top
- * and, at the bottom, the button with a two-line "Tech used:" / stack caption to its
- * right (as on the Games cards). The text column runs between the container's top and
+ * and, at the bottom, the button with a two-line caption to its right: the project's
+ * `caption` (e.g. "Tech used:"; optional) over its `note` (as on the Games cards). The text column runs between the container's top and
  * bottom padding — the same spacing as on the right.
  *
  * The image fills the row's full height. It is as wide as 16:9 (tablet: 1:1) allows;
@@ -15,13 +15,14 @@ import { asset } from '../lib/content';
 interface Props {
   title: string;
   description: string;
-  stack: string;
+  caption?: string;
+  note: string;
   href: string;
   buttonLabel: string;
   image: string;
 }
 
-const { title, description, stack, href, buttonLabel, image } = Astro.props;
+const { title, description, caption, note, href, buttonLabel, image } = Astro.props;
 ---
 
 <div class="card">
@@ -32,8 +33,8 @@ const { title, description, stack, href, buttonLabel, image } = Astro.props;
     <div class="card__actions">
       <LinkButton href={href} label={buttonLabel} class="card__btn" />
       <p class="card__caption">
-        <span>Tech used:</span>
-        <span class="card__stack">{stack}</span>
+        {caption && <span>{caption}</span>}
+        <span class="card__note">{note}</span>
       </p>
     </div>
   </div>
@@ -98,7 +99,7 @@ const { title, description, stack, href, buttonLabel, image } = Astro.props;
     line-height: 1.3;
     color: var(--c-grey);
   }
-  .card__stack {
+  .card__note {
     color: var(--c-white);
   }
   .card :global(.card__btn) {

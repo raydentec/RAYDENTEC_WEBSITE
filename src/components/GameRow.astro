@@ -6,6 +6,8 @@
  * row shows one line per game — together as wide as a selected game's red top bar — with
  * the current game's line lit; clicking a line scrolls to that game. The lines are left
  * out of the Tab order — on the keyboard ← / → step through the row (game-rows.ts).
+ * With a single item there's nothing to scroll to, so the indicator is hidden (its space
+ * kept, so the item sits where it would in a longer row).
  *
  * Opening the page: the rows fade in one after another like containers on other pages
  * (the games in them don't fade in on their own).
@@ -42,7 +44,7 @@ const headingId = `games-${index}`;
   style={`--row-i: ${row}`}
 >
   <h2 class="grow__title" id={headingId}>{title}</h2>
-  <div class="grow__dots" role="group" aria-label={`${itemsLabel} in ${title}`}>
+  <div class:list={['grow__dots', { 'grow__dots--single': titles.length < 2 }]} role="group" aria-label={`${itemsLabel} in ${title}`}>
     {
       titles.map((game, i) => (
         <button type="button" class="grow__dot" data-row-dot tabindex="-1" aria-label={`Show ${game}`} aria-current={i === 0 ? 'true' : undefined} />
@@ -95,6 +97,10 @@ const headingId = `games-${index}`;
     gap: 8px;
     width: calc(var(--game-w) / 2);
     margin-left: var(--row-left);
+  }
+  /* One item: nothing to scroll to (kept in the layout, out of sight and the a11y tree). */
+  .grow__dots--single {
+    visibility: hidden;
   }
 
   /* Desktop / tablet: the last row keeps a container gap (--card-gap, as between the
