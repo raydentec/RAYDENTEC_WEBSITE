@@ -97,6 +97,7 @@ clips at 1024, which is a separate breakpoint).
   `"@raydentec"`, under the label; else `caption`), the linkGrid's links and `site.json` sidebarSocials.
 - Games/Projects: `active` (default `true`). `false` keeps the entry in the content but hides it on the site;
   a category with no active entries gets no row / group / filter button.
+- Games/Projects `showIcon` (default `true`): `false` leaves the ↗ off the card's button (`LinkButton icon`).
 - Games/Projects entries and most images are still **placeholders** (`placeholder-render.jpg`).
 - Legal docs: add a `.md` file to `src/content/legal/` and it gets the page `/legal/<filename>`.
 

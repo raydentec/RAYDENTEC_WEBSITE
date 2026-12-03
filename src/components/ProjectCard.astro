@@ -2,8 +2,10 @@
 /**
  * Projects container body: image left; right of it the title and description at the top
  * and, at the bottom, the button with a two-line caption to its right: the project's
- * `caption` (e.g. "Tech used:"; optional) over its `note` (as on the Games cards). The text column runs between the container's top and
- * bottom padding — the same spacing as on the right.
+ * `caption` (e.g. "Tech used:"; optional) over its `note` (as on the Games cards). On
+ * desktop / tablet the button is as wide as its label (+ ↗ unless `showIcon: false`), with a
+ * 10px gap before the ↗; on mobile it spans the column. The text column runs
+ * between the container's top and bottom padding — the same spacing as on the right.
  *
  * The image fills the row's full height. It is as wide as 16:9 (tablet: 1:1) allows;
  * when the container gets narrower it loses width, not height — cropped evenly from
@@ -19,10 +21,12 @@ interface Props {
   note: string;
   href: string;
   buttonLabel: string;
+  /** Show the ↗ on the button (default true). */
+  showIcon?: boolean;
   image: string;
 }
 
-const { title, description, caption, note, href, buttonLabel, image } = Astro.props;
+const { title, description, caption, note, href, buttonLabel, showIcon = true, image } = Astro.props;
 ---
 
 <div class="card">
@@ -31,7 +35,7 @@ const { title, description, caption, note, href, buttonLabel, image } = Astro.pr
     <h3 class="card__title">{title}</h3>
     <p class="card__desc">{description}</p>
     <div class="card__actions">
-      <LinkButton href={href} label={buttonLabel} class="card__btn" />
+      <LinkButton href={href} label={buttonLabel} icon={showIcon} class="card__btn" />
       <p class="card__caption">
         {caption && <span>{caption}</span>}
         <span class="card__note">{note}</span>
@@ -102,9 +106,10 @@ const { title, description, caption, note, href, buttonLabel, image } = Astro.pr
   .card__note {
     color: var(--c-white);
   }
+  /* As wide as its content: label, then the ↗ 10px after it (unless showIcon is false). */
   .card :global(.card__btn) {
     flex-shrink: 0;
-    width: 240px;
+    gap: 10px;
   }
 
   @media (max-width: 1279px) {
@@ -126,7 +131,6 @@ const { title, description, caption, note, href, buttonLabel, image } = Astro.pr
       font-size: 13px;
     }
     .card :global(.card__btn) {
-      width: 230px;
       --btn-h: 52px;
       --btn-font: 20px;
       padding: 0 18px 0 26px;

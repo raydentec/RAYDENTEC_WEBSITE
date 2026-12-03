@@ -152,6 +152,8 @@ const games = defineCollection({
     status: z.string(),
     href,
     buttonLabel: z.string(),
+    /** Show the ↗ icon on the button (default true). */
+    showIcon: z.boolean().default(true),
     /** First line of the caption beside the button; `platform` is the second line. */
     caption: z.string().optional(),
     image: assetPath,
@@ -180,6 +182,8 @@ const projects = defineCollection({
     note: z.string(),
     href,
     buttonLabel: z.string(),
+    /** Show the ↗ icon on the button (default true). */
+    showIcon: z.boolean().default(true),
     image: assetPath,
   }),
 });

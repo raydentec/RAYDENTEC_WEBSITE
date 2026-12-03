@@ -43,3 +43,29 @@ rows.forEach((row, r) => (row.first = r ? rows[r - 1].first + rows[r - 1].games.
     ))
   }
 </Shell>
+
+<style>
+  /* Mobile: all games in a row as tall as the tallest; the frame's body and the card fill that
+     height and the card keeps its button at the bottom (GameCard.astro), so the buttons line up
+     across the row (as the Start explore and Community Links rows). */
+  @media (max-width: 767px) {
+    :global(.grow__list:has(> .cf--game)) {
+      align-items: stretch;
+    }
+    :global(.grow__list > .cf--game) {
+      display: flex;
+      flex-direction: column;
+    }
+    :global(.grow__list > .cf--game > .cf__body) {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    :global(.grow__list > .cf--game .cf__content) {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+  }
+</style>

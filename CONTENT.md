@@ -95,6 +95,7 @@ Add an object to `items`:
   "status": "In development",
   "href": "https://store.example.com/my-new-game",
   "buttonLabel": "VIEW GAME",
+  "showIcon": true,
   "caption": "Available for",
   "image": "assets/games/my-new-game.jpg"
 }
@@ -120,6 +121,7 @@ Add an object to `items`:
   "note": "Unreal Engine / C++",
   "href": "https://github.com/raydentec/my-new-tool",
   "buttonLabel": "VIEW PROJECT",
+  "showIcon": true,
   "image": "assets/projects/my-new-tool.jpg"
 }
 ```
@@ -129,6 +131,11 @@ Experiments, Media, Plugins, Products, Tools).
 
 Beside the button, `caption` is the small grey top line (e.g. "Tech used:", "Made with:")
 and `note` the white line under it. `caption` is optional; leave it out to show only the note.
+
+### Hide the arrow on a game or project button
+
+Set `"showIcon": false` on the entry to show the button's label without the ↗ arrow.
+`showIcon` is optional and defaults to `true`.
 
 ### Hide a game or project without deleting it
 

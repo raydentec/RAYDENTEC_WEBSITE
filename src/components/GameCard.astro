@@ -1,10 +1,17 @@
 ---
 /**
- * Games container body: key art on top, then title / description, and under
- * them the VIEW GAME button with a two-line caption ("Available for" / platform) to its
- * right. The game's `tags` (free text, informative only; not its categories, which pick its rows
- * in pages/games.astro) sit as grey tags in the art's lower-left corner. The art is full width at 16:9;
- * the card's height follows.
+ * Games container body: key art on top, then title / description, and under them the button
+ * (its label from the content, e.g. VIEW GAME / COMING SOON) with a two-line caption
+ * ("Available for" / platform) to its right. Desktop / tablet: the description always has
+ * room for four lines. Desktop keeps button and caption on one row. Tablet moves the caption
+ * under the button when there's too little room for both (as on the Projects cards), and
+ * always keeps room for that fold (button + gap + two caption lines, the row at its bottom),
+ * so every card is the same height and a fold only moves the button up into the empty space
+ * above it. The button is at least its usual width and grows with a longer label, keeping
+ * the same gap between label and ↗. Mobile: full-width button (a long label wraps onto two
+ * lines), caption centred under it on one line. The game's `tags` (free text, informative
+ * only; not its categories, which pick its rows in pages/games.astro) sit as grey tags in
+ * the art's lower-left corner. The art is full width at 16:9; the card's height follows.
  */
 import LinkButton from './LinkButton.astro';
 import { asset } from '../lib/content';
@@ -15,12 +22,14 @@ interface Props {
   platform: string;
   href: string;
   buttonLabel: string;
+  /** Show the ↗ on the button (default true). */
+  showIcon?: boolean;
   caption?: string;
   image: string;
   tags?: string[];
 }
 
-const { title, description, platform, href, buttonLabel, caption, image, tags = [] } = Astro.props;
+const { title, description, platform, href, buttonLabel, showIcon = true, caption, image, tags = [] } = Astro.props;
 ---
 
 <div class="card">
@@ -39,7 +48,7 @@ const { title, description, platform, href, buttonLabel, caption, image, tags = 
     <p class="card__desc">{description}</p>
   </div>
   <div class="card__actions">
-    <LinkButton href={href} label={buttonLabel} class="card__btn" />
+    <LinkButton href={href} label={buttonLabel} icon={showIcon} class="card__btn" />
     <p class="card__caption">
       {caption && <span>{caption}</span>}
       <span class="card__platform">{platform}</span>
@@ -80,21 +89,26 @@ const { title, description, platform, href, buttonLabel, caption, image, tags = 
     letter-spacing: -0.03em;
     overflow-wrap: anywhere;
   }
+  /* Room for four lines (desktop / tablet; unset on mobile), so the cards in a row stay the
+     same height whatever the description's length up to that. */
   .card__desc {
+    min-height: calc(4 * 1.04em);
     font-weight: 500;
     font-size: 23px;
     line-height: 1.04;
     letter-spacing: -0.05em;
     color: var(--c-grey);
   }
-  /* Button on the left, caption to its right. */
+  /* Desktop: button on the left, caption to its right, always on one row (a long caption
+     wraps its own lines instead). Tablet folds it — see the 1279px block. */
   .card__actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 10px 20px;
   }
   .card__caption {
     display: flex;
+    flex: 1 1 120px;
     flex-direction: column;
     min-width: 0;
     font-family: var(--f-mono);
@@ -127,9 +141,12 @@ const { title, description, platform, href, buttonLabel, caption, image, tags = 
     color: rgba(255, 255, 255, 0.5);
     white-space: nowrap;
   }
+  /* At least 210px (VIEW GAME's width, label and ↗ at the ends); a longer label widens it,
+     keeping VIEW GAME's 16px gap before the ↗. */
   .card :global(.card__btn) {
     flex-shrink: 0;
-    width: 210px;
+    min-width: 210px;
+    gap: 16px;
   }
 
   @media (max-width: 1279px) {
@@ -147,8 +164,17 @@ const { title, description, platform, href, buttonLabel, caption, image, tags = 
     .card__tags {
       font-size: 13px;
     }
+    /* Tablet: the caption wraps under the button when there isn't room for at least 120px
+       of it beside it (as on the Projects cards). Room for that fold is kept anyway — 52px
+       button + gap + two 13px caption lines — with the row(s) at the bottom, so folding
+       doesn't change the card's height. (Mobile stacks them; see below.) */
+    .card__actions {
+      flex-wrap: wrap;
+      align-content: flex-end;
+      min-height: calc(52px + 10px + 2 * 13px * 1.3);
+    }
     .card :global(.card__btn) {
-      width: 200px;
+      min-width: 200px;
       --btn-h: 52px;
       --btn-font: 20px;
       padding: 0 18px 0 26px;
@@ -168,6 +194,7 @@ const { title, description, platform, href, buttonLabel, caption, image, tags = 
       font-size: 26px;
     }
     .card__desc {
+      min-height: 0;
       font-size: 21px;
       line-height: 1.25;
       letter-spacing: -0.045em;
@@ -184,25 +211,51 @@ const { title, description, platform, href, buttonLabel, caption, image, tags = 
       padding: 3px 8px;
     }
     /* Stacked: full-width button, caption under it. */
+    .card {
+      flex: 1 0 auto;
+    }
     .card__actions {
       flex-direction: column;
       align-items: stretch;
       gap: 12px;
+      min-height: 0;
+      /* At the card's bottom when the row makes it taller (pages/games.astro). */
+      margin-top: auto;
     }
+    /* Centred under the button, meant to fit on one line (a longer one wraps, and that card's
+       button then sits a line higher than its neighbours'). */
     .card__caption {
-      flex-direction: row;
-      justify-content: center;
-      gap: 0.6em;
+      display: block;
+      flex: none;
       text-align: center;
     }
-    /* Full width, ↗ right after the label (the right end stays clear for the ↑ square). */
+    /* One run of text ("Available for Windows, Steam…"). */
+    .card__caption > span + span {
+      margin-left: 0.6em;
+    }
+    /* Full width, ↗ right after the label (the right end stays clear for the ↑ square). A
+       label too long for one line wraps onto a second (cut off after two); the button grows
+       taller instead of widening the card. */
     .card :global(.card__btn) {
       width: 100%;
+      min-width: 0;
       justify-content: flex-start;
       gap: 14px;
       --btn-h: 52px;
       --btn-font: 22px;
-      padding: 0 18px 0 24px;
+      height: auto;
+      min-height: var(--btn-h);
+      padding: 10px 18px 10px 24px;
+      white-space: normal;
+      line-height: 1.1;
+    }
+    .card :global(.card__btn > span) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      min-width: 0;
     }
   }
 </style>

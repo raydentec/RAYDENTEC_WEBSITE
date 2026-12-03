@@ -1,7 +1,7 @@
 {
   "page": "games",
   "containerVariant": "game",
-  "_note": "Placeholder entries. Replace bracketed values with real games; add/remove items freely. A game shows in one sideways row per entry in \"categories\". \"tags\" are free-text labels shown on the game's art, informative only (optional). In each row, games are listed by \"postedDate\" (YYYY-MM-DD), newest first; equal dates by title, A–Z; categories must be one of src/lib/game-categories.ts, which also sets the row order. \"active\": false hides an entry without deleting it; a category with no active entries is hidden too.",
+  "_note": "Placeholder entries. Replace bracketed values with real games; add/remove items freely. A game shows in one sideways row per entry in \"categories\". \"tags\" are free-text labels shown on the game's art, informative only (optional). In each row, games are listed by \"postedDate\" (YYYY-MM-DD), newest first; equal dates by title, A–Z; categories must be one of src/lib/game-categories.ts, which also sets the row order. \"showIcon\": false leaves the ↗ off the button. \"active\": false hides an entry without deleting it; a category with no active entries is hidden too.",
   "items": [
     {
       "active": true,
@@ -12,11 +12,12 @@
       ],
       "title": "Action Game 1 (TBA)",
       "postedDate": "2026-12-03",
-      "description": "[One or two lines pitching the game and its world.]",
+      "description": "[One or two lines pitching the game and its world. One or two lines pitching the game and its world. One or two lines pitching the game and its world.]",
       "platform": "Windows, Steam",
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "COMING SOON",
+      "showIcon": true,
       "caption": "Platforms",
       "image": "assets/games/raydentec-action-game-1.jpg"
     },
@@ -30,10 +31,11 @@
       "title": "Action Game 2 (TBA)",
       "postedDate": "2026-12-02",
       "description": "[One or two lines pitching the game and its world.]",
-      "platform": "Windows, Steam",
+      "platform": "Windows, Steam, Epic Games, iOS, Android",
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "COMING SOON",
+      "showIcon": true,
       "caption": "Platforms",
       "image": "assets/games/raydentec-action-game-2.jpg"
     },{
@@ -50,6 +52,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "COMING SOON",
+      "showIcon": true,
       "caption": "Platforms",
       "image": "assets/games/raydentec-action-game-3.jpg"
     },
@@ -69,6 +72,7 @@
       "status": "[STATUS]",
       "href": "https://www.raydentec.com",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/placeholder-render.jpg"
     },
@@ -88,6 +92,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/placeholder-render.jpg"
     },
@@ -106,6 +111,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/games/raydentec-strategy-game-1.jpg"
     },
@@ -124,6 +130,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/games/raydentec-strategy-game-2.jpg"
     },
@@ -133,8 +140,6 @@
         "Strategy"
       ],
       "tags": [
-        "[TAG 1]",
-        "[TAG 2]"
       ],
       "title": "Strategy Game 3 (TBA)",
       "postedDate": "2026-12-01",
@@ -143,6 +148,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/games/raydentec-strategy-game-3.jpg"
     },
@@ -161,6 +167,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/games/raydentec-rpg-game-1.jpg"
     },
@@ -178,6 +185,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/games/raydentec-adventure-game-1.jpg"
     },
@@ -196,6 +204,7 @@
       "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
+      "showIcon": true,
       "caption": "Available for",
       "image": "assets/placeholder-render.jpg"
     }
