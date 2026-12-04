@@ -1,0 +1,33 @@
+---
+/**
+ * A logo / icon centred over a card's picture (GameCard.astro, ProjectCard.astro): the
+ * entry's optional `logo` (content.config.ts), `size` percent of the picture's height
+ * (`logoSize`, default 50). A logo too wide for that height shrinks to fit inside the
+ * picture (90% of its width), keeping its proportions. The parent must be `position:
+ * relative` and as large as the picture. Decorative (the title says the same), so no alt.
+ */
+import { asset } from '../lib/content';
+
+interface Props {
+  src: string;
+  /** Height as a percentage of the picture's height. */
+  size?: number;
+}
+
+const { src, size = 50 } = Astro.props;
+---
+
+<img class="artlogo" src={asset(src)} alt="" loading="lazy" decoding="async" style={`--logo-h: ${size}%`} />
+
+<style>
+  .artlogo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    height: var(--logo-h);
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    pointer-events: none;
+  }
+</style>

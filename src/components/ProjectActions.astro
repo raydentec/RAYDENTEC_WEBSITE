@@ -4,11 +4,10 @@
  * box: no border, background or padding): the button row. Desktop / tablet: aligned right —
  * the two-line caption (right-aligned), then the button at the right edge: the project's
  * `caption` (e.g. "Tech used:") over its `note` (as on the Games cards); both optional, and
- * with neither, nothing shows beside the button. The button reaches at least from the upper
- * box's picture to its right edge (desktop 441px; tablet ~368px) and grows with a longer
- * label (+ ↗ unless `showIcon: false`, at its right end), on a black background; the caption
- * moves above it when there's no room. Mobile: full-width button, caption on one line under
- * it. The upper box (image, title, description) is ProjectCard.astro.
+ * with neither, nothing shows beside the button. The button is as wide as its label (+ ↗
+ * unless `showIcon: false`), with a 10px gap before the ↗, on a black background; the
+ * caption moves above it when there's no room. Mobile: full-width button, caption on one
+ * line under it. The upper box (image, title, description) is ProjectCard.astro.
  */
 import LinkButton from './LinkButton.astro';
 
@@ -71,10 +70,6 @@ const noteText = note?.trim();
      fills red as usual (global.css — restated here, as this rule outranks those). */
   .pactions :global(.pactions__btn) {
     flex-shrink: 0;
-    /* At least from the upper box's picture to its right edge, so its left edge lines up
-       with the picture's right edge: gap + fixed text column + padding + 2px border
-       (pages/projects.astro --pc-*). A longer label widens it. */
-    min-width: calc(var(--pc-gap) + var(--pc-text-w) + var(--pc-pad) + 2px);
     gap: 10px;
     background: var(--c-black);
   }
@@ -133,7 +128,6 @@ const noteText = note?.trim();
     /* Full width, ↗ right after the label (the right end stays clear for the ↑ square). */
     .pactions :global(.pactions__btn) {
       width: 100%;
-      min-width: 0;
       justify-content: flex-start;
       gap: 14px;
       --btn-font: 22px;

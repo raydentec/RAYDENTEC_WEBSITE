@@ -39,8 +39,8 @@ content, and git keeps every version, so nothing is ever lost.
    ```
 
 2. **Edit the content and add images.** Keep image file names lowercase with dashes
-   (`my-game-cover.jpg`), and compress images before adding them. The hero and the cards fill
-   large areas, so about 2000 px wide for hero slides and about 1200 px for cards is plenty.
+   (`my-game-cover.jpg`), and size and compress images before adding them (see
+   [Image sizes](#image-sizes) below).
 
 3. **Preview it.**
 
@@ -76,6 +76,32 @@ content, and git keeps every version, so nothing is ever lost.
 **Optional safety net:** Amplify can build a preview URL for every branch you push (branch
 deployments). Changes can then be seen online, on real devices, before they reach
 `www.raydentec.com`.
+
+## Image sizes
+
+Every device downloads the same file (a phone gets the full picture too), so save images at
+the size the site actually needs, as **JPG at 60% quality**:
+
+| Image | Size (px) | Typical file size |
+|---|---|---|
+| Game and project pictures (`assets/games/`, `assets/projects/`) | 1280 × 720 (16:9) | 30–130 KB |
+| About me picture (Start page) | 1280 × 720 (16:9) | ~120 KB |
+| Hero slide portrait (`portrait`, mobile) | 720 × 1280 (9:16) | ~50 KB |
+| Hero slide (`src`, full-screen on desktop) | about 2000 px wide | |
+| Logo on a picture (`logo`) | about 900 × 300 for a 3:1 logo, PNG with transparency | |
+
+Why 1280 × 720: the largest a game picture shows is 603 × 339 px (desktop), a project picture
+478 × 269 (desktop) or up to ~690 px wide on the widest mobile layout; 1280 keeps them sharp on
+high-resolution (2×) screens. Keep pictures exactly 16:9: the cards crop anything else, and the
+cropped pixels are downloaded for nothing.
+
+To convert on a Mac (needs `ffmpeg`, e.g. `brew install ffmpeg`; `sips` is built in):
+
+```
+ffmpeg -i original.jpg -vf "scale=1280:720:flags=lanczos" tmp.png
+sips -s format jpeg -s formatOptions 60 tmp.png --out public/assets/games/my-new-game.jpg
+rm tmp.png
+```
 
 ## Examples
 
@@ -140,6 +166,18 @@ note, or leave both out (or set them to `""`) to show nothing beside the button.
 
 Set `"showIcon": false` on the entry to show the button's label without the ↗ arrow.
 `showIcon` is optional and defaults to `true`.
+
+### Put a logo or icon on a game or project picture
+
+Add `"logo": "assets/…"` to the entry (a PNG with a transparent background works best). It
+shows centred on the picture. `"logoSize"` sets its height as a percentage of the picture's
+height (1–100, default `50`). A logo too wide for that height shrinks to fit inside the
+picture, keeping its proportions. Example (Mapi 3D):
+
+```json
+"logo": "assets/projects/mapi-3d-logo-1.png",
+"logoSize": 50
+```
 
 ### Hide a game or project without deleting it
 

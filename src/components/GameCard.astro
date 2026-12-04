@@ -11,8 +11,10 @@
  * the same gap between label and ↗. Mobile: full-width button (a long label wraps onto two
  * lines), caption centred under it on one line. The game's `tags` (free text, informative
  * only; not its categories, which pick its rows in pages/games.astro) sit as grey tags in
- * the art's lower-left corner. The art is full width at 16:9; the card's height follows.
+ * the art's lower-left corner; an optional `logo` sits centred on it (ArtLogo.astro). The art
+ * is full width at 16:9; the card's height follows.
  */
+import ArtLogo from './ArtLogo.astro';
 import LinkButton from './LinkButton.astro';
 import { asset } from '../lib/content';
 
@@ -27,14 +29,19 @@ interface Props {
   caption?: string;
   image: string;
   tags?: string[];
+  /** Optional logo centred over the art, `logoSize` percent of its height (ArtLogo.astro). */
+  logo?: string;
+  logoSize?: number;
 }
 
-const { title, description, platform, href, buttonLabel, showIcon = true, caption, image, tags = [] } = Astro.props;
+const { title, description, platform, href, buttonLabel, showIcon = true, caption, image, tags = [], logo, logoSize } =
+  Astro.props;
 ---
 
 <div class="card">
   <div class="card__art">
     <img class="card__media" src={asset(image)} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    {logo && <ArtLogo src={logo} size={logoSize} />}
     {
       tags.length > 0 && (
         <p class="card__tags">

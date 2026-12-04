@@ -8,10 +8,13 @@
  * pages/projects.astro). The image always has the same height (desktop 269px; tablet as tall
  * as a title, two tagline and four description lines, ~192px), so the box keeps its height;
  * 16:9 in the widest container, and cropped evenly from both sides when its column is
- * narrower. The text column keeps a fixed width (desktop 371px, tablet ~314px) as the
- * container narrows; the image gets narrower instead, down to 120px, before the text narrows
- * too. Mobile: the image full width at 16:9, then the text.
+ * narrower — until it is square; from there it stays square and scales down with the column
+ * (at the top; the box keeps its height). The text column keeps a fixed width (desktop
+ * 371px, tablet ~314px) as the container narrows; the image gets narrower instead, down to
+ * 120px, before the text narrows too. An optional `logo` sits centred on the image
+ * (ArtLogo.astro). Mobile: the image full width at 16:9, then the text.
  */
+import ArtLogo from './ArtLogo.astro';
 import { asset } from '../lib/content';
 
 interface Props {
@@ -19,16 +22,22 @@ interface Props {
   tagline?: string;
   description?: string;
   image: string;
+  /** Optional logo centred over the image, `logoSize` percent of its height (ArtLogo.astro). */
+  logo?: string;
+  logoSize?: number;
 }
 
-const { title, tagline, description, image } = Astro.props;
+const { title, tagline, description, image, logo, logoSize } = Astro.props;
 // Blank counts as missing: no tagline lets the description move up into its place.
 const taglineText = tagline?.trim();
 const descriptionText = description?.trim();
 ---
 
 <div class="card">
-  <img class="card__media" src={asset(image)} alt="" width="426" height="239" loading="lazy" decoding="async" />
+  <div class="card__art">
+    <img class="card__media" src={asset(image)} alt="" width="426" height="239" loading="lazy" decoding="async" />
+    {logo && <ArtLogo src={logo} size={logoSize} />}
+  </div>
   <div class="card__text">
     <h3 class="card__title">{title}</h3>
     {taglineText && <p class="card__tagline">{taglineText}</p>}
@@ -53,17 +62,30 @@ const descriptionText = description?.trim();
     grid-template-columns:
       minmax(0, var(--media-w))
       minmax(min(var(--text-w), 100% - var(--media-min) - var(--col-gap)), 1fr);
+    /* The row is at least the image's full height, also when the image is a smaller square
+       (below), so the box keeps its height. */
+    grid-template-rows: minmax(var(--media-h), auto);
     align-items: start;
     --col-gap: var(--pc-gap, 40px);
     column-gap: var(--col-gap);
     padding: var(--pad);
   }
-  /* Always the full height (so the container keeps its height); a narrower column crops it
-     evenly from both sides. */
-  .card__media {
+  /* The column's width; square at most (aspect-ratio), at most --media-h tall. While the
+     column is wider than --media-h the image is that tall and cropped evenly from both
+     sides as the column narrows; once the column is narrower (1:1 reached) it stays square
+     and scales down with it, at the top. */
+  /* The image's grid cell, as large as the image, so a logo centres on it (ArtLogo.astro). */
+  .card__art {
+    position: relative;
     align-self: start;
+    min-width: 0;
+  }
+  .card__media {
+    display: block;
     width: 100%;
-    height: var(--media-h);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: var(--media-h);
     object-fit: cover;
     object-position: center;
   }
@@ -116,6 +138,7 @@ const descriptionText = description?.trim();
     .card {
       --pad: 14px;
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
       row-gap: 14px;
       padding: 0;
     }
@@ -123,6 +146,7 @@ const descriptionText = description?.trim();
     .card__media {
       height: auto;
       aspect-ratio: 16 / 9;
+      max-height: none;
     }
     .card__text {
       --gap: 12px;

@@ -99,6 +99,8 @@ clips at 1024, which is a separate breakpoint).
 - Games/Projects: `active` (default `true`). `false` keeps the entry in the content but hides it on the site;
   a category with no active entries gets no row / group / filter button.
 - Games/Projects `showIcon` (default `true`): `false` leaves the ↗ off the card's button (`LinkButton icon`).
+- Games/Projects `logo` (optional asset) + `logoSize` (percent of the picture's height, default 50):
+  a logo centred over the picture (`ArtLogo.astro`); too wide, it shrinks to fit.
 - Games/Projects entries and most images are still **placeholders** (`placeholder-render.jpg`).
 - Legal docs: add a `.md` file to `src/content/legal/` and it gets the page `/legal/<filename>`.
 

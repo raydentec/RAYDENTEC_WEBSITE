@@ -156,6 +156,13 @@ const games = defineCollection({
     /** First line of the caption beside the button; `platform` is the second line. */
     caption: z.string().optional(),
     image: assetPath,
+    /**
+     * Optional logo / icon centred over the picture (ArtLogo.astro), e.g. a transparent PNG;
+     * `logoSize` is its height in percent of the picture's height (default 50). A logo too
+     * wide for that shrinks to fit the picture.
+     */
+    logo: assetPath.optional(),
+    logoSize: z.number().min(1).max(100).default(50),
   }),
 });
 
@@ -188,6 +195,13 @@ const projects = defineCollection({
     /** Show the ↗ icon on the button (default true). */
     showIcon: z.boolean().default(true),
     image: assetPath,
+    /**
+     * Optional logo / icon centred over the picture (ArtLogo.astro), e.g. a transparent PNG;
+     * `logoSize` is its height in percent of the picture's height (default 50). A logo too
+     * wide for that shrinks to fit the picture.
+     */
+    logo: assetPath.optional(),
+    logoSize: z.number().min(1).max(100).default(50),
   }),
 });
 

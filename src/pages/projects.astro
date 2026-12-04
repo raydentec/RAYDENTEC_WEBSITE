@@ -91,6 +91,21 @@ const groups = projectCategories
     }
   }
   /*
+   * Desktop / tablet: containers are as far apart as a container's two boxes (ContainerFrame
+   * --split-gap: 28px; tablet 24px) instead of the usual 16px. Set as --card-gap on the
+   * column, so the headline spacing and the end gap below follow it.
+   */
+  @media (min-width: 768px) {
+    :global(#scroller[data-page='projects']) {
+      --card-gap: 28px;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1279px) {
+    :global(#scroller[data-page='projects']) {
+      --card-gap: 24px;
+    }
+  }
+  /*
    * Desktop / tablet: the last shown container (in the last group the filter shows) keeps a
    * container gap from the footer when scrolled to the end on a short window, as the last
    * Games row (GameRow.astro). The gap is part of the container (below its boxes), so the
