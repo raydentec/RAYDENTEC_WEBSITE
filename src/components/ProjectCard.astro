@@ -1,75 +1,84 @@
 ---
 /**
- * Projects container body: image left; right of it the title and description at the top
- * and, at the bottom, the button with a two-line caption to its right: the project's
- * `caption` (e.g. "Tech used:"; optional) over its `note` (as on the Games cards). On
- * desktop / tablet the button is as wide as its label (+ ↗ unless `showIcon: false`), with a
- * 10px gap before the ↗; on mobile it spans the column. The text column runs
- * between the container's top and bottom padding — the same spacing as on the right.
- *
- * The image fills the row's full height. It is as wide as 16:9 (tablet: 1:1) allows;
- * when the container gets narrower it loses width, not height — cropped evenly from
- * both sides.
+ * Projects container, upper box: image left, to its right the title, the tagline (white) and
+ * the description (grey, same style, as far below the tagline as the container's padding),
+ * both optional — without a tagline the description moves up into its place, both aligned to
+ * the top; the box is as tall as the image (or the text, when that is taller). The button
+ * row is in the lower box (ProjectActions.astro, ContainerFrame's `below` slot;
+ * pages/projects.astro). The image always has the same height (desktop 269px; tablet as tall
+ * as a title, two tagline and four description lines, ~192px), so the box keeps its height;
+ * 16:9 in the widest container, and cropped evenly from both sides when its column is
+ * narrower. The text column keeps a fixed width (desktop 371px, tablet ~314px) as the
+ * container narrows; the image gets narrower instead, down to 120px, before the text narrows
+ * too. Mobile: the image full width at 16:9, then the text.
  */
-import LinkButton from './LinkButton.astro';
 import { asset } from '../lib/content';
 
 interface Props {
   title: string;
-  description: string;
-  caption?: string;
-  note: string;
-  href: string;
-  buttonLabel: string;
-  /** Show the ↗ on the button (default true). */
-  showIcon?: boolean;
+  tagline?: string;
+  description?: string;
   image: string;
 }
 
-const { title, description, caption, note, href, buttonLabel, showIcon = true, image } = Astro.props;
+const { title, tagline, description, image } = Astro.props;
+// Blank counts as missing: no tagline lets the description move up into its place.
+const taglineText = tagline?.trim();
+const descriptionText = description?.trim();
 ---
 
 <div class="card">
   <img class="card__media" src={asset(image)} alt="" width="426" height="239" loading="lazy" decoding="async" />
   <div class="card__text">
     <h3 class="card__title">{title}</h3>
-    <p class="card__desc">{description}</p>
-    <div class="card__actions">
-      <LinkButton href={href} label={buttonLabel} icon={showIcon} class="card__btn" />
-      <p class="card__caption">
-        {caption && <span>{caption}</span>}
-        <span class="card__note">{note}</span>
-      </p>
-    </div>
+    {taglineText && <p class="card__tagline">{taglineText}</p>}
+    {descriptionText && <p class="card__desc">{descriptionText}</p>}
   </div>
 </div>
 
 <style>
-  /* One full-height row with equal padding on every side; image and text both fill it.
-     --media-h: that row's height (container height − 2px borders − padding). */
+  /* One row with equal padding on every side, as tall as the image (--media-h), or the text
+     if taller. Columns: the image up to 16:9 (--media-w), the text a fixed --text-w. As the
+     container narrows, the text keeps its width and the image gets narrower (cropped) —
+     down to --media-min, below which the text narrows instead. The sizes come from the
+     Projects page (pages/projects.astro --pc-*: desktop 28px padding, 40px gap, 269px
+     image, 371px text; tablet 24px, 28px, ~192px, ~314px). */
   .card {
-    --pad: 28px;
-    --media-h: calc(var(--card-h) - 4px - 2 * var(--pad));
+    --pad: var(--pc-pad, 28px);
+    --media-h: var(--pc-media-h, 269px);
+    --media-w: calc(var(--media-h) * 16 / 9);
+    --media-min: 120px;
+    --text-w: var(--pc-text-w, 371px);
     display: grid;
-    grid-template-columns: min(calc(var(--media-h) * 16 / 9), 48%) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    align-items: stretch;
-    column-gap: 40px;
-    height: 100%;
+    grid-template-columns:
+      minmax(0, var(--media-w))
+      minmax(min(var(--text-w), 100% - var(--media-min) - var(--col-gap)), 1fr);
+    align-items: start;
+    --col-gap: var(--pc-gap, 40px);
+    column-gap: var(--col-gap);
     padding: var(--pad);
   }
+  /* Always the full height (so the container keeps its height); a narrower column crops it
+     evenly from both sides. */
   .card__media {
+    align-self: start;
     width: 100%;
-    height: 100%;
+    height: var(--media-h);
     object-fit: cover;
     object-position: center;
   }
+  /* --gap between the lines; between tagline and description as much as the container's
+     padding (--pad: 28px, tablet 24px, mobile 14px — ContainerFrame's own there). */
   .card__text {
+    --gap: 12px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--gap);
     min-width: 0;
+  }
+  .card__tagline + .card__desc {
+    margin-top: calc(var(--pad) - var(--gap));
   }
   .card__title {
     font-weight: 600;
@@ -77,6 +86,8 @@ const { title, description, caption, note, href, buttonLabel, showIcon = true, i
     line-height: 1.05;
     overflow-wrap: anywhere;
   }
+  /* Tagline and description: the same style; the tagline white, the description grey. */
+  .card__tagline,
   .card__desc {
     font-weight: 500;
     font-size: 24px;
@@ -84,104 +95,47 @@ const { title, description, caption, note, href, buttonLabel, showIcon = true, i
     letter-spacing: -0.05em;
     color: var(--c-grey);
   }
-  /* Bottom of the column: button, caption to its right (below it when there's no room). */
-  .card__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 20px;
-    width: 100%;
-    margin-top: auto;
-  }
-  .card__caption {
-    display: flex;
-    flex: 1 1 120px;
-    flex-direction: column;
-    min-width: 0;
-    font-family: var(--f-mono);
-    font-size: 14px;
-    line-height: 1.3;
-    color: var(--c-grey);
-  }
-  .card__note {
+  .card__tagline {
     color: var(--c-white);
-  }
-  /* As wide as its content: label, then the ↗ 10px after it (unless showIcon is false). */
-  .card :global(.card__btn) {
-    flex-shrink: 0;
-    gap: 10px;
   }
 
   @media (max-width: 1279px) {
-    .card {
-      --pad: 24px;
-      grid-template-columns: min(var(--media-h), 36%) minmax(0, 1fr);
-      column-gap: 28px;
-    }
     .card__text {
-      gap: 10px;
+      --gap: 10px;
     }
     .card__title {
       font-size: 26px;
     }
+    .card__tagline,
     .card__desc {
       font-size: 21px;
-    }
-    .card__caption {
-      font-size: 13px;
-    }
-    .card :global(.card__btn) {
-      --btn-h: 52px;
-      --btn-font: 20px;
-      padding: 0 18px 0 26px;
     }
   }
 
   @media (max-width: 767px) {
     .card {
+      --pad: 14px;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-      align-content: start;
       row-gap: 14px;
       padding: 0;
     }
-    /* Full width at 16:9, like the Games art. */
+    /* Full width at 16:9. */
     .card__media {
       height: auto;
       aspect-ratio: 16 / 9;
     }
     .card__text {
+      --gap: 12px;
       align-items: stretch;
-      gap: 12px;
     }
     .card__title {
       font-size: 24px;
     }
+    .card__tagline,
     .card__desc {
       font-size: 21px;
       line-height: 1.25;
       letter-spacing: -0.045em;
-    }
-    /* Stacked: full-width button, caption on one line under it. */
-    .card__actions {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 12px;
-    }
-    .card__caption {
-      flex: none;
-      flex-direction: row;
-      justify-content: center;
-      gap: 0.6em;
-      text-align: center;
-    }
-    /* Full width, ↗ right after the label (the right end stays clear for the ↑ square). */
-    .card :global(.card__btn) {
-      width: 100%;
-      justify-content: flex-start;
-      gap: 14px;
-      --btn-font: 22px;
-      padding: 0 18px 0 24px;
     }
   }
 </style>

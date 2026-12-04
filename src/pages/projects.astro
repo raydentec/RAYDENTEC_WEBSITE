@@ -2,6 +2,7 @@
 import ContainerFrame from '../components/ContainerFrame.astro';
 import FilterButton from '../components/FilterButton.astro';
 import FilterPanel from '../components/FilterPanel.astro';
+import ProjectActions from '../components/ProjectActions.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Shell from '../layouts/Shell.astro';
 import { getItems, newestFirst } from '../lib/content';
@@ -37,6 +38,7 @@ const groups = projectCategories
         {g.projects.map(({ data, index }) => (
           <ContainerFrame index={index} variant="project" number={index + 1} active={index === 0} label={data.title}>
             <ProjectCard {...data} />
+            <ProjectActions slot="below" {...data} />
           </ContainerFrame>
         ))}
       </section>
@@ -65,20 +67,38 @@ const groups = projectCategories
     display: contents;
   }
   /*
+   * Project container sizes, shared by its upper box (ProjectCard.astro) and button row
+   * (ProjectActions.astro), which reach them through the container:
+   *   --pc-pad     the upper box's padding        --pc-gap     image → text gap
+   *   --pc-media-h the image's (fixed) height     --pc-text-w  the text column's fixed width
+   * The text width is what's left beside a 16:9 image inside the widest box (desktop: 949px
+   * − 4px borders − 2 × padding = 889px; tablet: 736px → 684px), so the image is 16:9 there.
+   * Tablet: the image is as tall as the text can be — title, 2 tagline lines, 4 description
+   * lines and their gaps (ProjectCard.astro sizes) — so it is narrower and the text wider.
+   */
+  .pgroup {
+    --pc-pad: 28px;
+    --pc-gap: 40px;
+    --pc-media-h: 269px;
+    --pc-text-w: calc(889px - var(--pc-media-h) * 16 / 9 - var(--pc-gap));
+  }
+  @media (max-width: 1279px) {
+    .pgroup {
+      --pc-pad: 24px;
+      --pc-gap: 28px;
+      --pc-media-h: calc(26px * 1.05 + 10px + 2 * 21px * 1.04 + 24px + 4 * 21px * 1.04);
+      --pc-text-w: calc(684px - var(--pc-media-h) * 16 / 9 - var(--pc-gap));
+    }
+  }
+  /*
    * Desktop / tablet: the last shown container (in the last group the filter shows) keeps a
    * container gap from the footer when scrolled to the end on a short window, as the last
-   * Games row (GameRow.astro). The gap is part of the container (below its box), so the
+   * Games row (GameRow.astro). The gap is part of the container (below its boxes), so the
    * column can snap / scroll to it.
    */
   @media (min-width: 768px) {
     .pgroup:nth-last-child(1 of .pgroup:not([hidden])) > :global(.cf:last-child) {
-      height: calc(var(--card-h) + var(--card-gap));
-    }
-    .pgroup:nth-last-child(1 of .pgroup:not([hidden])) > :global(.cf:last-child > .cf__body) {
-      bottom: var(--card-gap);
-    }
-    .pgroup:nth-last-child(1 of .pgroup:not([hidden])) > :global(.cf.is-active:last-child > .cf__tab) {
-      height: calc(100% - var(--card-gap));
+      padding-bottom: var(--card-gap);
     }
   }
   /* A container that isn't selected can be clicked to scroll to it (scripts/snap.ts). */

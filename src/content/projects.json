@@ -1,7 +1,7 @@
 {
   "page": "projects",
   "containerVariant": "project",
-  "_note": "Placeholder entries. Replace bracketed values with real projects. \"category\" is one of Apps, Experiments, Media, Plugins, Products, Tools; the page groups projects by category in the order set in src/lib/project-categories.ts. Within a category, projects are listed by \"postedDate\" (YYYY-MM-DD), newest first; equal dates by title, A–Z. Their position in this file doesn't matter. \"showIcon\": false leaves the ↗ off the button. \"active\": false hides an entry without deleting it; a category with no active entries is hidden too.",
+  "_note": "Placeholder entries. Replace bracketed values with real projects. \"category\" is one of Apps, Experiments, Media, Plugins, Maps, Tools; the page groups projects by category in the order set in src/lib/project-categories.ts. Within a category, projects are listed by \"postedDate\" (YYYY-MM-DD), newest first; equal dates by title, A–Z. Their position in this file doesn't matter. \"tagline\" (optional) is the white line under the title; \"description\" (optional) the grey text under it, in the same style (it moves up when there is no tagline). \"showIcon\": false leaves the ↗ off the button. \"active\": false hides an entry without deleting it; a category with no active entries is hidden too.",
   "items": [
     {
       "active": false,
@@ -34,9 +34,10 @@
       "category": "Apps",
       "title": "Mapi 3D",
       "postedDate": "2026-12-03",
-      "description": "[What it is, what it does and why it was built.]",
-      "caption": "Tech used:",
-      "note": "Unity, AWS",
+      "tagline": "Interactive 3D Maps",
+      "description": "Provides a unique learning experience that helps grow knowledge about the World and its places.",
+      "caption": "Available for",
+      "note": "iOS, Android",
       "href": "https://www.mapi3d.com",
       "buttonLabel": "VISIT WEBSITE",
       "showIcon": true,
@@ -109,7 +110,7 @@
     },
     {
       "active": false,
-      "category": "Products",
+      "category": "Maps",
       "title": "[PROJECT NAME 9]",
       "postedDate": "2026-02-02",
       "description": "[What it is, what it does and why it was built.]",
@@ -122,12 +123,13 @@
     },
     {
       "active": true,
-      "category": "Products",
-      "title": "3D Map 1 (TBA)",
+      "category": "Maps",
+      "title": "Forbidden City Interactive 3D Map",
       "postedDate": "2026-12-03",
+      "tagline": "for Mapi 3D",
       "description": "[What it is, what it does and why it was built.]",
-      "caption": "Available for:",
-      "note": "Mapi 3D App",
+      "caption": "",
+      "note": "",
       "href": "[URL]",
       "buttonLabel": "COMING SOON",
       "showIcon": false,
@@ -135,7 +137,7 @@
     },
     {
       "active": true,
-      "category": "Products",
+      "category": "Maps",
       "title": "3D Map 2 (TBA)",
       "postedDate": "2026-12-01",
       "description": "[What it is, what it does and why it was built.]",

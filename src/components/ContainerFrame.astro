@@ -12,6 +12,10 @@
  * active, 86px notch when inactive).
  *
  * `number` is omitted for unnumbered containers (Community Shortcuts).
+ * Split (a `below` slot; Projects): a second box under the body, --split-gap apart (as much
+ * as the top box's inner padding: 28px; tablet 24px; mobile 14px): no border, background
+ * or padding, just its content (dimmed with the container). Both take their height from
+ * their content; the number tab / red column runs along the top box only.
  * The active state is toggled at runtime by scripts/snap.ts (`.is-active`); for games in
  * sideways rows by scripts/game-rows.ts.
  */
@@ -54,6 +58,7 @@ const {
   index = 0,
   label,
 } = Astro.props;
+const split = Astro.slots.has('below');
 const heightVars = [height && `--cf-h: ${height}px`, tabletHeight && `--cf-h-tablet: ${tabletHeight}px`, `--cf-i: ${index}`]
   .filter(Boolean)
   .join('; ');
@@ -70,6 +75,7 @@ const heightVars = [height && `--cf-h: ${height}px`, tabletHeight && `--cf-h-tab
       'cf--fit': fit,
       'cf--notab': noTab,
       'cf--fulltab': fullTab,
+      'cf--split': split,
     },
   ]}
   data-cf
@@ -84,6 +90,15 @@ const heightVars = [height && `--cf-h: ${height}px`, tabletHeight && `--cf-h-tab
       <slot />
     </div>
   </div>
+  {
+    split && (
+      <div class="cf__body cf__body--below">
+        <div class="cf__content">
+          <slot name="below" />
+        </div>
+      </div>
+    )
+  }
 </article>
 
 <style>
@@ -227,6 +242,65 @@ const heightVars = [height && `--cf-h: ${height}px`, tabletHeight && `--cf-h-tab
     }
     .cf--fit .cf__content {
       height: auto;
+    }
+  }
+
+  /* Split: two boxes, --split-gap apart. Desktop / tablet: a grid — the tab in the first
+     column beside the top box only (so the selected red column is that box's height), the
+     boxes in the second; both as tall as their content. Mobile: stacked under the tab. */
+  /* The gap matches the boxes' inner padding: 28px (ProjectCard / ProjectActions), tablet
+     24px, mobile 14px (the body's own padding, below). */
+  .cf--split {
+    --split-gap: 28px;
+  }
+  @media (max-width: 1279px) {
+    .cf--split {
+      --split-gap: 24px;
+    }
+  }
+  @media (max-width: 767px) {
+    .cf--split {
+      --split-gap: 14px;
+    }
+  }
+  /* The lower part: no box at all (no border, background or padding); its content (the
+     button row) sets its height and starts at the top box's left edge. */
+  .cf--split .cf__body--below,
+  .cf--split.is-active .cf__body--below {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    overflow: visible;
+  }
+  @media (min-width: 768px) {
+    .cf--split {
+      display: grid;
+      grid-template-columns: var(--num-col) minmax(0, 1fr);
+      row-gap: var(--split-gap);
+      align-items: start;
+      height: auto;
+    }
+    .cf--split .cf__tab {
+      position: relative;
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .cf--split .cf__body {
+      position: relative;
+      inset: auto;
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .cf--split .cf__body--below {
+      grid-row: 2;
+    }
+    .cf--split .cf__content {
+      height: auto;
+    }
+  }
+  @media (max-width: 767px) {
+    .cf--split .cf__body--below {
+      margin-top: var(--split-gap);
     }
   }
 

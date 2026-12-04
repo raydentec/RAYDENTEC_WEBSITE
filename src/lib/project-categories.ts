@@ -8,7 +8,7 @@ export const projectCategoryOrder = {
   Experiments: 2,
   Media: 3,
   Plugins: 4,
-  Products: 5,
+  Maps: 5,
   Tools: 6,
 } as const;
 

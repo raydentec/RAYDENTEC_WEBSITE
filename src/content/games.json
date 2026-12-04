@@ -14,7 +14,6 @@
       "postedDate": "2026-12-03",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -32,7 +31,6 @@
       "postedDate": "2026-12-02",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -49,7 +47,6 @@
       "postedDate": "2026-12-01",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -69,7 +66,6 @@
       "postedDate": "2025-03-14",
       "description": "[One or two lines pitching the game and its world.]",
       "platform": "Windows",
-      "status": "[STATUS]",
       "href": "https://www.raydentec.com",
       "buttonLabel": "VIEW GAME",
       "showIcon": true,
@@ -89,7 +85,6 @@
       "postedDate": "2024-11-20",
       "description": "[One or two lines pitching the game and its world.]",
       "platform": "Windows",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
       "showIcon": true,
@@ -108,7 +103,6 @@
       "postedDate": "2026-12-03",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -127,7 +121,6 @@
       "postedDate": "2026-12-02",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -145,7 +138,6 @@
       "postedDate": "2026-12-01",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -153,7 +145,7 @@
       "image": "assets/games/raydentec-strategy-game-3.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "categories": [
         "RPG"
       ],
@@ -164,7 +156,6 @@
       "postedDate": "2026-12-01",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -172,7 +163,7 @@
       "image": "assets/games/raydentec-rpg-game-1.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "categories": [
         "Adventure"
       ],
@@ -182,7 +173,6 @@
       "postedDate": "2026-12-01",
       "description": "",
       "platform": "Windows, Steam",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "To be announced",
       "showIcon": false,
@@ -201,7 +191,6 @@
       "postedDate": "2022-10-10",
       "description": "[One or two lines pitching the game and its world.]",
       "platform": "Windows",
-      "status": "[STATUS]",
       "href": "[URL]",
       "buttonLabel": "VIEW GAME",
       "showIcon": true,

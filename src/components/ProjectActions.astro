@@ -1,0 +1,143 @@
+---
+/**
+ * Projects container, lower part (ContainerFrame's `below` slot, pages/projects.astro; no
+ * box: no border, background or padding): the button row. Desktop / tablet: aligned right —
+ * the two-line caption (right-aligned), then the button at the right edge: the project's
+ * `caption` (e.g. "Tech used:") over its `note` (as on the Games cards); both optional, and
+ * with neither, nothing shows beside the button. The button reaches at least from the upper
+ * box's picture to its right edge (desktop 441px; tablet ~368px) and grows with a longer
+ * label (+ ↗ unless `showIcon: false`, at its right end), on a black background; the caption
+ * moves above it when there's no room. Mobile: full-width button, caption on one line under
+ * it. The upper box (image, title, description) is ProjectCard.astro.
+ */
+import LinkButton from './LinkButton.astro';
+
+interface Props {
+  caption?: string;
+  note?: string;
+  href: string;
+  buttonLabel: string;
+  /** Show the ↗ on the button (default true). */
+  showIcon?: boolean;
+}
+
+const { caption, note, href, buttonLabel, showIcon = true } = Astro.props;
+// Blank text counts as empty: with neither line, the caption beside the button is left out.
+const captionText = caption?.trim();
+const noteText = note?.trim();
+---
+
+<div class="pactions">
+  <LinkButton href={href} label={buttonLabel} icon={showIcon} class="pactions__btn" />
+  {
+    (captionText || noteText) && (
+      <p class="pactions__caption">
+        {captionText && <span>{captionText}</span>}
+        {noteText && <span class="pactions__note">{noteText}</span>}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  /* No padding: the row is the lower part's whole height (the button's). Desktop / tablet:
+     aligned right — the caption (right-aligned), then the button at the top box's right
+     edge (ContainerFrame split); the caption goes above the button when there's no room. */
+  .pactions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px 20px;
+  }
+  .pactions__caption {
+    order: -1;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 0;
+    text-align: right;
+    font-family: var(--f-mono);
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--c-grey);
+  }
+  .pactions__note {
+    color: var(--c-white);
+  }
+  /* As wide as its content: label, then the ↗ 10px after it (unless showIcon is false).
+     Black behind it (the lower part has no background); hovered / pressed / focused it
+     fills red as usual (global.css — restated here, as this rule outranks those). */
+  .pactions :global(.pactions__btn) {
+    flex-shrink: 0;
+    /* At least from the upper box's picture to its right edge, so its left edge lines up
+       with the picture's right edge: gap + fixed text column + padding + 2px border
+       (pages/projects.astro --pc-*). A longer label widens it. */
+    min-width: calc(var(--pc-gap) + var(--pc-text-w) + var(--pc-pad) + 2px);
+    gap: 10px;
+    background: var(--c-black);
+  }
+  .pactions :global(.pactions__btn:focus-visible) {
+    background: var(--c-red);
+  }
+  /* Disabled (no link yet): solid black too, only the red faded — not the whole button
+     (global.css fades it with opacity, which let the background show through). Unchanged
+     on hover / press. */
+  .pactions :global(.pactions__btn[aria-disabled='true']),
+  .pactions :global(.pactions__btn[aria-disabled='true']:hover),
+  .pactions :global(.pactions__btn[aria-disabled='true']:active) {
+    opacity: 1;
+    border-color: rgba(204, 24, 30, 0.45);
+    background: var(--c-black);
+    color: rgba(204, 24, 30, 0.45);
+  }
+  @media (hover: hover) {
+    .pactions :global(.pactions__btn:not([aria-disabled='true']):hover) {
+      background: var(--c-red);
+    }
+  }
+  @media (hover: none) {
+    .pactions :global(.pactions__btn:not([aria-disabled='true']):active) {
+      background: var(--c-red);
+      transition-duration: 0s;
+    }
+  }
+
+  @media (max-width: 1279px) {
+    .pactions__caption {
+      font-size: 13px;
+    }
+    .pactions :global(.pactions__btn) {
+      --btn-h: 52px;
+      --btn-font: 20px;
+      padding: 0 18px 0 26px;
+    }
+  }
+
+  /* Stacked: full-width button, caption on one line under it. */
+  @media (max-width: 767px) {
+    .pactions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .pactions__caption {
+      order: 0;
+      flex: none;
+      flex-direction: row;
+      justify-content: center;
+      gap: 0.6em;
+      text-align: center;
+    }
+    /* Full width, ↗ right after the label (the right end stays clear for the ↑ square). */
+    .pactions :global(.pactions__btn) {
+      width: 100%;
+      min-width: 0;
+      justify-content: flex-start;
+      gap: 14px;
+      --btn-font: 22px;
+      padding: 0 18px 0 24px;
+    }
+  }
+</style>

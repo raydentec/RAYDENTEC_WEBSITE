@@ -63,7 +63,8 @@ looks like now:
 
 - **Start:** a full-bleed hero image slider with a lower third, then the "What you can find here" explore row, then About me.
 - **Games:** one sideways-scrolling row per category.
-- **Projects:** groups by category, with a filter panel (FILTER button).
+- **Projects:** groups by category, with a filter panel (FILTER button). Each project is two framed boxes:
+  image + title + description on top (with the number tab), the button row below (ContainerFrame's `below` slot).
 - **Community:** Social Accounts tiles, then the "More ways to connect" grid, then a sideways row of numbered Links cards.
 - **Legal** (linked from the footer) and **404**.
 - A lightning video background with an on/off switch (BgToggle). When off, a still blue glow shows instead.

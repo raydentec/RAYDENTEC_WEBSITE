@@ -92,7 +92,6 @@ Add an object to `items`:
   "postedDate": "2026-12-01",
   "description": "One or two lines pitching the game and its world.",
   "platform": "Windows",
-  "status": "In development",
   "href": "https://store.example.com/my-new-game",
   "buttonLabel": "VIEW GAME",
   "showIcon": true,
@@ -116,7 +115,8 @@ Add an object to `items`:
   "category": "Tools",
   "title": "My New Tool",
   "postedDate": "2026-12-01",
-  "description": "What it is, what it does and why it was built.",
+  "tagline": "What it is, in one line.",
+  "description": "Optional: what it does and why it was built.",
   "caption": "Tech used:",
   "note": "Unreal Engine / C++",
   "href": "https://github.com/raydentec/my-new-tool",
@@ -127,10 +127,14 @@ Add an object to `items`:
 ```
 
 `category` must be one of the names in `src/lib/project-categories.ts` (currently Apps,
-Experiments, Media, Plugins, Products, Tools).
+Experiments, Media, Plugins, Maps, Tools).
+
+`tagline` is the white line under the title, and `description` the grey text under it, in the
+same style. Both are optional; without a tagline the description moves up into its place. The box grows to fit longer text.
 
 Beside the button, `caption` is the small grey top line (e.g. "Tech used:", "Made with:")
-and `note` the white line under it. `caption` is optional; leave it out to show only the note.
+and `note` the white line under it. Both are optional: leave `caption` out to show only the
+note, or leave both out (or set them to `""`) to show nothing beside the button.
 
 ### Hide the arrow on a game or project button
 
@@ -152,7 +156,7 @@ export const projectCategoryOrder = {
   Experiments: 2,
   Media: 3,
   Plugins: 4,
-  Products: 5,
+  Maps: 5,
   Tools: 6,
   Shaders: 7, // new: its group and filter button appear after Tools
 } as const;

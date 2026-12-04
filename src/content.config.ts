@@ -149,7 +149,6 @@ const games = defineCollection({
     postedDate,
     description: z.string(),
     platform: z.string(),
-    status: z.string(),
     href,
     buttonLabel: z.string(),
     /** Show the ↗ icon on the button (default true). */
@@ -173,13 +172,17 @@ const projects = defineCollection({
     category: z.enum(projectCategoryNames),
     title: z.string(),
     postedDate,
-    description: z.string(),
+    /** Optional white line under the title. */
+    tagline: z.string().optional(),
+    /** Optional grey text under the tagline (same style); takes its place without one. */
+    description: z.string().optional(),
     /**
-     * Two-line caption beside the button: `caption` on top (e.g. "Tech used:"; optional,
-     * left out = just the note), `note` under it (e.g. the tools / engine).
+     * Two-line caption beside the button: `caption` on top (e.g. "Tech used:"), `note` under
+     * it (e.g. the tools / engine). Both optional; with both empty or left out, nothing shows
+     * beside the button.
      */
     caption: z.string().optional(),
-    note: z.string(),
+    note: z.string().optional(),
     href,
     buttonLabel: z.string(),
     /** Show the ↗ icon on the button (default true). */
