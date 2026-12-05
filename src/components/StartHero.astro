@@ -12,7 +12,10 @@
  * first and of the first after the last let the slider go round both ways instead of rewinding. With one
  * image there is nothing to slide: no copies, indicator, arrows, scrolling or timer.
  * Image placement (object-position) per layout from imagePosition; on mobile a slide can
- * have its own (images[].mobilePosition, content/start.json).
+ * have its own (images[].mobilePosition, content/start.json). A slide with a `portrait`
+ * image holds both images, one shown per layout by CSS (mobile: the portrait), so crossing
+ * 768px never swaps an image's source (that showed a blank or misscaled frame);
+ * scripts/hero-slider.ts loads the hidden one ahead of such a switch.
  *
  * The hero is shorter than the scroll area, so the explore row (StartExplore.astro) peeks
  * in below it: its cards' top edge lines up with the top of the scroll control. Hero
@@ -64,10 +67,6 @@ const slides = [
       .filter(Boolean)
       .join('; ') || undefined,
 }));
-// The mobile layout (its hero is tall, whatever the window's height): a slide's portrait
-// image instead — not tied to the orientation, or a window made lower than wide swapped the
-// image mid-way. The same query as its CSS below.
-const PORTRAIT_MEDIA = '(max-width: 767px)';
 const first = looped ? 1 : 0;
 const positions = `--pos-desktop: ${imagePosition.desktop}; --pos-tablet: ${imagePosition.tablet}; --pos-mobile: ${imagePosition.mobile}`;
 ---
@@ -76,34 +75,37 @@ const positions = `--pos-desktop: ${imagePosition.desktop}; --pos-tablet: ${imag
   <div class="hero__art" aria-hidden={imageAlt ? undefined : 'true'}>
     <div class:list={['hero__track', { 'hero__track--single': images.length < 2 }]} data-slide-track>
       {
-        slides.map(({ src, portrait, clone, style }, i) => {
-          const img = (
+        slides.map(({ src, portrait, clone, style }, i) => (
+          // A slide with a portrait image holds both: CSS shows one per layout, so neither is
+          // ever swapped out mid-resize. Both lazy — a hidden one isn't fetched — and the
+          // first slide's are preloaded per layout instead (pages/index.astro).
+          <div class="hero__slide" data-slide={clone ? undefined : ''} data-slide-clone={clone ? '' : undefined} style={style}>
             <img
-              class:list={['hero__img', { 'hero__img--portrait': portrait }]}
-              data-slide={clone ? undefined : ''}
-              data-slide-clone={clone ? '' : undefined}
+              class:list={['hero__img', { 'hero__img--land': portrait }]}
               src={asset(src)}
-              style={style}
               alt={clone ? '' : imageAlt}
               width="1920"
               height="1080"
               decoding="async"
               draggable="false"
-              loading={i === first ? 'eager' : 'lazy'}
+              loading={i === first && !portrait ? 'eager' : 'lazy'}
               fetchpriority={i === first ? 'high' : undefined}
             />
-          );
-          // <picture> lays out as if it weren't there (display: contents): the img stays the
-          // track's slide.
-          return portrait ? (
-            <picture class="hero__pic">
-              <source media={PORTRAIT_MEDIA} srcset={asset(portrait)} width="1080" height="1920" />
-              {img}
-            </picture>
-          ) : (
-            img
-          );
-        })
+            {portrait && (
+              <img
+                class="hero__img hero__img--port"
+                src={asset(portrait)}
+                alt={clone ? '' : imageAlt}
+                width="1080"
+                height="1920"
+                decoding="async"
+                draggable="false"
+                loading="lazy"
+                fetchpriority={i === first ? 'high' : undefined}
+              />
+            )}
+          </div>
+        ))
       }
     </div>
   </div>
@@ -241,20 +243,27 @@ const positions = `--pos-desktop: ${imagePosition.desktop}; --pos-tablet: ${imag
   .hero__track--single {
     overflow-x: hidden;
   }
-  .hero__img {
+  .hero__slide {
+    position: relative;
     flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .hero__img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: var(--pos-desktop);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
     user-select: none;
   }
   /* The copies only become snap points once the slider is set up (data-ready,
      scripts/hero-slider.ts): until then the track settles on the first real slide, not
      on the copy of the last one before it. */
-  .hero__track:not([data-ready]) .hero__img[data-slide-clone] {
+  .hero__track:not([data-ready]) .hero__slide[data-slide-clone] {
     scroll-snap-align: none;
   }
 
@@ -450,13 +459,20 @@ const positions = `--pos-desktop: ${imagePosition.desktop}; --pos-tablet: ${imag
     }
   }
 
-  /* The mobile layout (PORTRAIT_MEDIA above): a slide with a portrait image shows that
-     instead (<picture>), placed by its portraitPosition (--pos-portrait, else centred). */
-  .hero__pic {
-    display: contents;
+  /* A slide with a portrait image: the landscape one on desktop / tablet, the portrait one in
+     the mobile layout — by width alone, not orientation (a window made lower than wide would
+     swap them mid-way) — placed by its portraitPosition (--pos-portrait, else centred). The
+     hidden one isn't fetched (lazy) until it shows, or until scripts/hero-slider.ts loads it
+     ahead of a switch. */
+  .hero__img--port {
+    display: none;
   }
   @media (max-width: 767px) {
-    .hero__img--portrait {
+    .hero__img--land {
+      display: none;
+    }
+    .hero__img--port {
+      display: block;
       object-position: var(--pos-portrait, center);
     }
   }

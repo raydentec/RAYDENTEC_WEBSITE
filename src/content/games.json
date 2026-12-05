@@ -6,13 +6,13 @@
     {
       "active": true,
       "categories": [
-        "Unreleased Games"
+        "All Games"
       ],
       "tags": [
       ],
-      "title": "Unannounced Game",
+      "title": "Game 1",
       "postedDate": "2026-12-03",
-      "description": "",
+      "description": "This game is currently an empty canvas. More details coming soon.",
       "platform": "Windows, Steam",
       "href": "[URL]",
       "buttonLabel": "To be announced",
@@ -21,7 +21,7 @@
       "image": "assets/games/raydentec-action-game-1.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "categories": [
         "Action"
       ],
@@ -38,7 +38,7 @@
       "image": "assets/games/raydentec-action-game-1.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "categories": [
         "Action"
       ],
@@ -54,7 +54,7 @@
       "caption": "Developed for",
       "image": "assets/games/raydentec-action-game-2.jpg"
     },{
-      "active": true,
+      "active": false,
       "categories": [
         "Action"
       ],
@@ -109,7 +109,7 @@
       "image": "assets/placeholder-render.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "categories": [
         "Strategy"
       ],
@@ -127,7 +127,7 @@
       "image": "assets/games/raydentec-strategy-game-1.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "categories": [
         "Strategy"
       ],
@@ -145,7 +145,7 @@
       "image": "assets/games/raydentec-strategy-game-2.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "categories": [
         "Strategy"
       ],

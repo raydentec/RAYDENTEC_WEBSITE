@@ -9,12 +9,24 @@ import Shell from '../layouts/Shell.astro';
 import StartAbout from '../components/StartAbout.astro';
 import StartExplore from '../components/StartExplore.astro';
 import StartHero from '../components/StartHero.astro';
-import { getStart } from '../lib/content';
+import { asset, getStart } from '../lib/content';
 
 const { hero, explore, about } = await getStart();
+// The first hero slide's images load lazily when it has a portrait one too (StartHero.astro:
+// both are in the page, one shown per layout); preloading each for its own layout starts
+// the shown one as early as an eager image would, without fetching the other.
+const firstSlide = hero.images[0];
 ---
 
 <Shell page="start" srHeading={false} rows>
+  {
+    firstSlide?.portrait && (
+      <Fragment slot="head">
+        <link rel="preload" as="image" href={asset(firstSlide.src)} media="(min-width: 768px)" fetchpriority="high" />
+        <link rel="preload" as="image" href={asset(firstSlide.portrait)} media="(max-width: 767px)" fetchpriority="high" />
+      </Fragment>
+    )
+  }
   <StartHero {...hero} />
   <StartExplore {...explore} />
   <StartAbout {...about} />

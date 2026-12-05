@@ -186,6 +186,13 @@ const heightVars = [height && `--cf-h: ${height}px`, tabletHeight && `--cf-h-tab
   .cf.is-active .cf__num {
     color: var(--c-black);
   }
+  /* Window being resized (<html data-resizing>, scripts/dom.ts): the tab takes its new size
+     at once — across a breakpoint (mobile / tablet / desktop tabs differ) and while the
+     width follows the window — instead of animating to it. !important: the game / Start
+     tabs' own transition rules (below) are more specific. */
+  :global(html[data-resizing]) .cf__tab {
+    transition: none !important;
+  }
   .cf.is-active .cf__body {
     border: 2px solid var(--c-red);
   }

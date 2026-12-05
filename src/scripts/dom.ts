@@ -361,7 +361,8 @@ document.addEventListener('astro:after-swap', () => rootState.forEach((v, k) => 
  * While the window is being resized: <html data-resizing> (cleared 150ms after the last
  * resize event). The content column then follows the new size at once instead of animating
  * its width (Shell.astro) — animating across a breakpoint passed through layouts of neither
- * size (the Community tiles jumped between column counts).
+ * size (the Community tiles jumped between column counts) — and so do the containers'
+ * number tabs (ContainerFrame.astro).
  */
 let resizeTimer = 0;
 window.addEventListener('resize', () => {

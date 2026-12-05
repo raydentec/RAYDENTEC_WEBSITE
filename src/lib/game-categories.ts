@@ -9,7 +9,7 @@ export const gameCategoryOrder = {
   Strategy: 3,
   RPG: 4,
   Adventure: 5,
-  "Unreleased Games": 1
+  "All Games": 1
 } as const;
 
 export type GameCategory = keyof typeof gameCategoryOrder;

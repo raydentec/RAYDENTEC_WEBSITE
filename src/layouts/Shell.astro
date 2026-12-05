@@ -92,6 +92,8 @@ const shareImage = `${SITE_URL}${SHARE_IMAGE.path}`;
     <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/fonts/fonts.css" />
     <ClientRouter />
+    <!-- Page-specific head tags, e.g. the Start hero's image preloads (pages/index.astro). -->
+    <slot name="head" />
   </head>
   <body>
     <!-- Decorative lightning loop (HANDOFF §2.1); src is chosen by scripts/bg-video.ts. -->

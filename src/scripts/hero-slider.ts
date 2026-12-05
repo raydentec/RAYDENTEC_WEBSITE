@@ -514,8 +514,33 @@ function place(root: HTMLElement) {
 
 window.addEventListener('resize', () => {
   const root = slider();
-  if (root) place(root);
+  if (!root) return;
+  place(root);
+  if (Math.abs(window.innerWidth - LAYOUT_SWITCH) <= WARM_RANGE) warmOther(root);
 });
+
+/**
+ * Slides with a portrait image hold two images, one shown per layout (StartHero.astro); the
+ * hidden one is lazy, so it isn't fetched until it shows — and its first frames would be
+ * blank. Ahead of a switch, load it now: the other image of each slide whose shown image
+ * has already loaded. When: the window being resized near the layout switch (768px:
+ * desktop / tablet vs mobile), and touch devices once the page has loaded, as turning one
+ * can cross it at once (a phone sideways gets the tablet layout).
+ */
+const LAYOUT_SWITCH = 768;
+const WARM_RANGE = 200;
+function warmOther(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('[data-slide], [data-slide-clone]').forEach((slide) => {
+    const imgs = Array.from(slide.querySelectorAll('img'));
+    if (imgs.length < 2) return;
+    const shown = imgs.find((img) => img.checkVisibility());
+    const hidden = imgs.find((img) => img !== shown && img.loading === 'lazy');
+    if (!shown?.complete || !shown.naturalWidth || !hidden) return;
+    hidden.loading = 'eager';
+    hidden.decode().catch(() => {});
+  });
+}
+const coarse = matchMedia('(pointer: coarse)');
 
 document.addEventListener('astro:before-swap', () => {
   stopGlide();
@@ -548,4 +573,12 @@ onPageLoad(() => {
   // The copies become snap points now (StartHero.astro).
   track(root)?.setAttribute('data-ready', '');
   restart();
+  // Touch: turning the device can switch the layout at once — load the other images early.
+  if (coarse.matches) {
+    const warm = () => {
+      if (slider() === root) warmOther(root);
+    };
+    if (document.readyState === 'complete') setTimeout(warm, 1000);
+    else window.addEventListener('load', () => setTimeout(warm, 1000), { once: true });
+  }
 });

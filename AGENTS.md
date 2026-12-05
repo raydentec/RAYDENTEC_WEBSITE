@@ -158,6 +158,10 @@ clips at 1024, which is a separate breakpoint).
   category lists in `lib/game-categories.ts` / `lib/project-categories.ts`). It keeps checking
   content against the old rules, rejects the file, and serves part of the old data (e.g. only one
   Projects group). `npm run build` is fine. Restart the dev server after such a change.
+- If the dev site stops snapping / selecting containers or can't scroll to the end, the
+  browser console likely shows `504 (Outdated Optimize Dep)`: Vite's prebundled-dependency
+  cache went stale, so no script runs. `astro dev stop`, `rm -rf node_modules/.vite`, then
+  `astro dev --background`. Production builds aren't affected.
 - Safari: `overflow`/`clip-path` on a plain parent doesn't clip a child that Safari has moved
   to its own GPU layer (e.g. while its opacity/transform animates). Give the clipping element
   `transform: translateZ(0)` too (see the label masks in Rail, ScrollControl, FilterButton).
