@@ -5,6 +5,20 @@
   "items": [
     {
       "active": false,
+      "category": "Web Apps",
+      "title": "[TEST] Multi-word Category",
+      "postedDate": "2026-12-05",
+      "tagline": "Test entry",
+      "description": "Checks that a category name with a space works: its group, headline and filter button.",
+      "caption": "Category:",
+      "note": "Web Apps",
+      "href": "[URL]",
+      "buttonLabel": "TEST",
+      "showIcon": false,
+      "image": "assets/placeholder-render.jpg"
+    },
+    {
+      "active": false,
       "category": "Apps",
       "title": "[PROJECT NAME 6]",
       "postedDate": "2026-07-07",
@@ -124,7 +138,7 @@
       "image": "assets/placeholder-render.jpg"
     },
     {
-      "active": true,
+      "active": false,
       "category": "Maps",
       "title": "3D Map 1",
       "postedDate": "2026-12-03",

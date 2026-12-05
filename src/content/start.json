@@ -3,14 +3,12 @@
   "_note": "Replaces content/start.json from handoff v2. Two snap sections: hero, then explore.",
   "hero": {
     "images": [
-      { "src": "assets/placeholder-render.jpg", "mobilePosition": "50% 35%", "portrait": "assets/image-placeholder-portrait.jpg", "portraitPosition": "50% 35%" },
-      { "src": "assets/placeholder-render.jpg", "mobilePosition": "50% 35%", "portrait": "assets/image-placeholder-portrait.jpg", "portraitPosition": "50% 35%" },
-      { "src": "assets/placeholder-render.jpg", "mobilePosition": "50% 35%", "portrait": "assets/image-placeholder-portrait.jpg", "portraitPosition": "50% 35%" }
+      { "src": "assets/start/hero-1-l.jpg", "mobilePosition": "50% 35%", "portrait": "assets/start/hero-1-p.jpg", "portraitPosition": "50% 35%" }
     ],
     "imageAlt": "",
     "imagePosition": {
       "desktop": "50% 35%",
-      "tablet": "50% 35%",
+      "tablet": "35% 35%",
       "mobile": "50% 35%"
     },
     "name": "RAYDEN",
@@ -39,7 +37,7 @@
         "icon": "gamepad",
         "title": "Games",
         "description": "Worlds you can play, from first prototype to release.",
-        "image": "assets/placeholder-render.jpg",
+        "image": "assets/start/games-1.jpg",
         "href": "/games",
         "linkLabel": "GO TO GAMES"
       },
@@ -47,8 +45,8 @@
         "number": 2,
         "icon": "cube",
         "title": "Projects",
-        "description": "Apps, tools, and media beyond games to explore.",
-        "image": "assets/placeholder-render.jpg",
+        "description": "Apps, tools, and media to explore beyond games.",
+        "image": "assets/start/projects-1.jpg",
         "href": "/projects",
         "linkLabel": "GO TO PROJECTS"
       },
@@ -57,7 +55,7 @@
         "icon": "users",
         "title": "Community",
         "description": "Videos, stories and every place to follow along.",
-        "image": "assets/placeholder-render.jpg",
+        "image": "assets/start/community-1.jpg",
         "href": "/community",
         "linkLabel": "GO TO COMMUNITY"
       }

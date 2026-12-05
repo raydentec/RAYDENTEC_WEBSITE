@@ -6,6 +6,23 @@
     {
       "active": true,
       "categories": [
+        "Unreleased Games"
+      ],
+      "tags": [
+      ],
+      "title": "Unannounced Game",
+      "postedDate": "2026-12-03",
+      "description": "",
+      "platform": "Windows, Steam",
+      "href": "[URL]",
+      "buttonLabel": "To be announced",
+      "showIcon": false,
+      "caption": "Developed for",
+      "image": "assets/games/raydentec-action-game-1.jpg"
+    },
+    {
+      "active": true,
+      "categories": [
         "Action"
       ],
       "tags": [

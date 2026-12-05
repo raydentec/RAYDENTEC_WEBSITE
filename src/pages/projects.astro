@@ -26,13 +26,17 @@ const groups = projectCategories
       .map((data) => ({ data, index: index++ })),
   }))
   .filter((g) => g.projects.length > 0);
+
+// The group's id (its headline labels it): the category name without spaces or other
+// characters an id / aria-labelledby can't take, e.g. "Web Apps" → "projects-web-apps".
+const groupId = (category: string) => `projects-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 
 <Shell page="projects">
   {
     groups.map((g) => (
-      <section class="pgroup" data-category={g.category} aria-labelledby={`projects-${g.category}`}>
-        <h2 class="pgroup__title" id={`projects-${g.category}`} style={`--cf-i: ${g.projects[0].index}`}>
+      <section class="pgroup" data-category={g.category} aria-labelledby={groupId(g.category)}>
+        <h2 class="pgroup__title" id={groupId(g.category)} style={`--cf-i: ${g.projects[0].index}`}>
           {g.category}
         </h2>
         {g.projects.map(({ data, index }) => (

@@ -10,6 +10,7 @@ export const projectCategoryOrder = {
   Plugins: 4,
   Maps: 5,
   Tools: 6,
+  'Web Apps': 7,
 } as const;
 
 export type ProjectCategory = keyof typeof projectCategoryOrder;

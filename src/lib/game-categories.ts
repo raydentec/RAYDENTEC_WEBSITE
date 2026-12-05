@@ -5,10 +5,11 @@
  * Same pattern as lib/project-categories.ts.
  */
 export const gameCategoryOrder = {
-  Action: 1,
-  Strategy: 2,
-  RPG: 3,
-  Adventure: 4,
+  Action: 2,
+  Strategy: 3,
+  RPG: 4,
+  Adventure: 5,
+  "Unreleased Games": 1
 } as const;
 
 export type GameCategory = keyof typeof gameCategoryOrder;

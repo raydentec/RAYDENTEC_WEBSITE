@@ -86,14 +86,16 @@ the size the site actually needs, as **JPG at 60% quality**:
 |---|---|---|
 | Game and project pictures (`assets/games/`, `assets/projects/`) | 1280 × 720 (16:9) | 30–130 KB |
 | About me picture (Start page) | 1280 × 720 (16:9) | ~120 KB |
-| Hero slide portrait (`portrait`, mobile) | 720 × 1280 (9:16) | ~50 KB |
-| Hero slide (`src`, full-screen on desktop) | about 2000 px wide | |
+| Hero slide (`src`, fills the whole window) | 1920 × 1080, or 2560 × 1440 for sharper high-res laptops (16:9) | ~250–450 KB |
+| Hero slide portrait (`portrait`, phones) | 1080 × 1920 (9:16) | ~150–250 KB |
 | Logo on a picture (`logo`) | about 900 × 300 for a 3:1 logo, PNG with transparency | |
 
 Why 1280 × 720: the largest a game picture shows is 603 × 339 px (desktop), a project picture
 478 × 269 (desktop) or up to ~690 px wide on the widest mobile layout; 1280 keeps them sharp on
 high-resolution (2×) screens. Keep pictures exactly 16:9: the cards crop anything else, and the
-cropped pixels are downloaded for nothing.
+cropped pixels are downloaded for nothing. Hero slides fill the window and are cropped to it,
+so keep their subject near the middle (an upright iPad shows only about the middle 40% of the
+landscape image's width); `hero.imagePosition` / `portraitPosition` move the focus point.
 
 To convert on a Mac (needs `ffmpeg`, e.g. `brew install ffmpeg`; `sips` is built in):
 
